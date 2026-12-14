@@ -10,6 +10,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from content import CASES, CATEGORIES, DOMAIN, GITHUB, LINKEDIN, PROJECTS, TELEGRAM
+from field_notes import render_field_notes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +96,7 @@ def layout(lang, routes, title, description, body, *, home=False, image="assets/
           <a href="{base}#work">{t('Кейсы', 'Case studies')}</a>
           <a href="{base}#projects">{t('Проекты', 'Projects')}</a>
           <a href="{base}#about">{t('Обо мне', 'About')}</a>
+          <a href="{base}field-notes/">{t('Дела в дороге', 'Field notes')}</a>
         </nav>
         <div class="header-controls">
           <a class="language-link" href="{routes[other] if routes else home_url(other)}" lang="{other}" hreflang="{other}" aria-label="{t('EN (Read in English)', 'RU (Читать на русском)')}">{other.upper()}</a>
@@ -239,6 +241,7 @@ def render_home(lang):
             <p class="about-lead">{t('Больше восьми лет в коммерческой frontend-разработке.', 'Over eight years in commercial frontend engineering.')}</p>
             <p>{t('В последних проектах работаю с Vue и TypeScript. Разбираю пользовательский сценарий и API-контракт, собираю компоненты, проверяю основные сценарии и довожу изменения до релиза.', 'In recent projects I’ve worked with Vue and TypeScript. I trace user journeys and API contracts, build components, test key flows and take changes through to release.')}</p>
             <p>{t('В своих проектах делаю статические сайты, интеграции и инструменты на базе локальных моделей. Люблю, когда интерфейс понятен с первого действия, а код можно развивать без лишней сложности.', 'In my own projects I build static websites, integrations and tools that use local models. I care about interfaces that make the first step clear and code that’s straightforward to extend.')}</p>
+            <p><a class="text-link" href="{home_url(lang)}field-notes/">{t('Дела в дороге: моя поездка, документы и технические следы', 'Field notes: my journey, documents and device traces')}</a></p>
           </div>
         </div>
       </section>
@@ -457,6 +460,9 @@ def render_files():
             url = case_url(case["slug"], lang)
             pages[url.lstrip("/") + "index.html"] = render_case(case, CASES[(index + 1) % len(CASES)], lang)
             urls.append(url)
+        field_pages, field_urls = render_field_notes(lang, layout, home_url, DOMAIN)
+        pages.update(field_pages)
+        urls.extend(field_urls)
 
     sitemap = "\n".join(f"  <url><loc>{DOMAIN}{url}</loc></url>" for url in urls)
     pages["sitemap.xml"] = f'''<?xml version="1.0" encoding="UTF-8"?>

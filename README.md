@@ -34,6 +34,13 @@ Keep `CNAME`, canonical links, `robots.txt`, sitemap and social metadata aligned
 when changing the domain. Theme preferences are stored in the visitor's browser.
 Both languages and the project index are available without JavaScript.
 
+The bilingual `/field-notes/` section holds the source-linked Palembang and Bali
+travel records. Edit its public copy in `scripts/field_notes_data.py` and its
+renderer in `scripts/field_notes.py`, then use the same build and check commands.
+`field-notes/sources.json` records selected archive references and public links.
+The full private archives stay outside this public repository. New media are two
+small WebP images; the Ampera photograph's attribution and licence are on the page.
+
 Production DNS: `emerie.ns.cloudflare.com` and `gerald.ns.cloudflare.com`.
 The apex and `www` are DNS-only CNAME records pointing to
 `kostia7alania.github.io` (Cloudflare flattens the apex CNAME).

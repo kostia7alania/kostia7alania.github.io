@@ -44,11 +44,14 @@ def render_field_notes(lang, layout, home_url, domain):
           <code>{DRONE_SERIAL}</code>
         </a>'''
 
+    visit_asr = json.loads((root / "field-notes/bali-visit-2025-08-06-asr.json").read_text(encoding="utf-8"))
     cards = []
     for record in RECORDS:
         search_parts = record["identifiers"] + [record["title"][locale_index], record["summary"][locale_index]]
         for event in record["timeline"]:
             search_parts.extend([event["title"][locale_index], event["text"][locale_index]])
+        if record["slug"] == "bali-drone-2025":
+            search_parts.append(visit_asr["transcript"])
         searchable = " ".join(search_parts)
         cards.append(f'''<article class="field-card" data-field-record data-search="{escape(searchable, quote=True)}">
             <p class="field-date"><time datetime="{record['date']}">{record['date']}</time> · {t(record['place'])}</p>
@@ -119,13 +122,25 @@ def render_field_notes(lang, layout, home_url, domain):
         document = ""
         if record["slug"] == "bali-drone-2025":
             audio = f'''<section class="field-audio" aria-labelledby="audio-heading">
-              <h2 id="audio-heading">{t(('Запись разговора', 'The conversation recording'))}</h2>
-              <p>{t(('Пост в DVACHERS Travel опубликован 2025-08-21. Веб-превью показывает аудиовложение. Для проверки звука открой оригинальный пост в Telegram.', 'The DVACHERS Travel post was published on 2025-08-21. Its web preview shows an audio attachment. Open the original Telegram post to check the recording.'))}</p>
-              <p class="field-sources">{source_links(['bali-audio'])}</p>
-              <details><summary>{t(('Моё описание разговора от 2025-08-21', 'My account written on 2025-08-21'))}</summary>
-                <blockquote><p>{t(('Я написал, что сотрудник дал мне месяц, чтобы решить вопрос с визой, и сказал о связях в иммиграции. Я воспринял это как попытку остановить мои обращения и публичную активность по краже.', 'I wrote that the officer gave me a month to deal with my visa and said he had connections in immigration. I interpreted it as an attempt to stop my reports and public activity about the theft.'))}</p></blockquote>
-                <p class="field-caption">{t(('Пересказ моего сообщения из архива. Сверка со звуком и полная транскрипция ещё не выполнены.', 'A paraphrase of my archived message. Audio verification and a full transcript are pending.'))}</p>
-              </details>
+              <h2 id="audio-heading">{t(('Аудиозаписи', 'Audio recordings'))}</h2>
+              <article class="field-audio-record" id="audio-2025-08-06">
+                <h3>{t(('2025-08-06: короткая запись визита', '2025-08-06: a short visit recording'))}</h3>
+                <p>{t(('Первичный пост опубликован в 20:51:13 WITA. Получен файл длительностью 121,2 секунды. Дата 2025-08-08 в личном экспорте относится к пересылке, а не к публикации оригинала.', 'The original post was published at 20:51:13 WITA. A 121.2-second file has been recovered. The date 2025-08-08 in the personal export refers to forwarding, not original publication.'))}</p>
+                <p class="field-sources">{source_links(['bali-visit-audio'])} <a href="/field-notes/bali-visit-2025-08-06-asr.json">{t(('Машинный текст и метаданные JSON', 'Machine transcript and metadata JSON'))}</a></p>
+                <details id="visit-asr"><summary>{t(('Машинная расшифровка ID, 48 сегментов, не вычитана', 'Machine transcript in Indonesian, 48 segments, unreviewed'))}</summary>
+                  <p class="field-caption">{escape(visit_asr['transcription']['warning'][lang])}</p>
+                  <pre class="field-transcript" lang="id">{escape(visit_asr['transcript'])}</pre>
+                </details>
+              </article>
+              <article class="field-audio-record" id="audio-2025-08-21">
+                <h3>{t(('2025-08-21: разговор об иммиграции', '2025-08-21: the immigration conversation'))}</h3>
+                <p>{t(('Пост в DVACHERS Travel опубликован 2025-08-21. Веб-превью показывает аудиовложение. Для проверки звука открой оригинальный пост в Telegram.', 'The DVACHERS Travel post was published on 2025-08-21. Its web preview shows an audio attachment. Open the original Telegram post to check the recording.'))}</p>
+                <p class="field-sources">{source_links(['bali-audio'])}</p>
+                <details><summary>{t(('Моё описание разговора от 2025-08-21', 'My account written on 2025-08-21'))}</summary>
+                  <blockquote><p>{t(('Я написал, что сотрудник дал мне месяц, чтобы решить вопрос с визой, и сказал о связях в иммиграции. Я воспринял это как попытку остановить мои обращения и публичную активность по краже.', 'I wrote that the officer gave me a month to deal with my visa and said he had connections in immigration. I interpreted it as an attempt to stop my reports and public activity about the theft.'))}</p></blockquote>
+                  <p class="field-caption">{t(('Пересказ моего сообщения из архива. Сверка со звуком и полная транскрипция ещё не выполнены.', 'A paraphrase of my archived message. Audio verification and a full transcript are pending.'))}</p>
+                </details>
+              </article>
             </section>'''
             document = f'''<section class="field-document" aria-labelledby="document-heading">
               <h2 id="document-heading">{t(('Реквизиты заявления', 'Police complaint reference'))}</h2>

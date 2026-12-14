@@ -301,6 +301,27 @@
   max-width: 78ch;
 }
 
+.field-audio-record + .field-audio-record {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.field-audio-record > p {
+  margin-top: 1rem;
+  max-width: 78ch;
+}
+
+.field-transcript {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--field-accent);
+  font-size: .9rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .field-measures {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

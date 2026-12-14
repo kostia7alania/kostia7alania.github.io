@@ -34,6 +34,10 @@ SOURCES = {
         "title": ("Мой исходный TikTok", "My original TikTok"),
         "url": "https://www.tiktok.com/@kostia7alania/video/7490176604665105682",
     },
+    "bali-visit-audio": {
+        "title": ("Моя короткая аудиозапись в DVACHERS Travel, 2025-08-06", "My short audio post in DVACHERS Travel, 2025-08-06"),
+        "url": "https://t.me/dvachers_travel_chat/4701",
+    },
     "bali-audio": {
         "title": ("Моя аудиозапись в DVACHERS Travel, 2025-08-21", "My audio post in DVACHERS Travel, 2025-08-21"),
         "url": "https://t.me/dvachers_travel_chat/4793",
@@ -175,6 +179,12 @@ RECORDS = [
                 "sources": [], "kind": ("Фото полицейских документов в моём архиве", "Photos of police paperwork in my archive"),
             },
             {
+                "date": "2025-08-06", "label": ("2025-08-06, 20:51:13 WITA", "2025-08-06, 20:51:13 WITA"),
+                "title": ("Короткая запись визита", "A short visit recording"),
+                "text": ("Мой исходный аудиопост №4701 опубликован 6 августа. Получена запись длительностью 121,2 секунды и машинная расшифровка на индонезийском с временными метками. Она не вычитана по звуку; личности голосов не установлены. Дата 8 августа в личном экспорте относится к пересылке этого поста.", "My original audio post 4701 was published on August 6. A 121.2-second recording and timestamped machine transcription in Indonesian have been recovered. The transcript has not been checked against the audio, and speakers have not been identified. August 8 in the personal export is the forwarding date."),
+                "sources": ["bali-visit-audio"], "kind": ("Первичный аудиопост; машинная ASR не вычитана", "Original audio post; machine ASR unreviewed"),
+            },
+            {
                 "date": "2025-08-21", "label": ("2025-08-21", "2025-08-21"),
                 "title": ("Разговор об иммиграции", "The immigration conversation"),
                 "text": ("После встречи я написал, что сотрудник дал мне месяц на визовый вопрос и сослался на связи в иммиграшке. Я воспринял это как давление после моих обращений по краже. В тот же день выложил аудио в DVACHERS Travel. Слова на аудио ещё предстоит сверить.", "After the meeting I wrote that an officer had given me a month to deal with my visa and referred to connections in immigration. I experienced this as pressure following my theft reports. I posted audio in DVACHERS Travel that day. The spoken words still need to be checked."),
@@ -194,7 +204,7 @@ RECORDS = [
             },
         ],
         "questions": [
-            (("Аудиозапись и расшифровка", "Audio and transcript"), ("Открытый пост DVACHERS Travel №4793 датирован 2025-08-21 22:26:27 WITA. В превью есть аудиовложение. Сам файл ещё не получен для проверки и транскрибации. Текст описания разговора выше взят из моего сообщения, записанного тогда.", "Public DVACHERS Travel post 4793 is dated 2025-08-21 at 22:26:27 WITA. Its preview shows an audio attachment. The actual file has not yet been obtained for verification and transcription. The account above comes from my message written at the time.")),
+            (("Запись 2025-08-21: файл ещё ожидается", "2025-08-21 recording: file still pending"), ("Открытый пост DVACHERS Travel №4793 датирован 2025-08-21 22:26:27 WITA. В превью есть аудиовложение. Сам файл ещё не получен для проверки и транскрибации. Текст описания разговора выше взят из моего сообщения, записанного тогда.", "Public DVACHERS Travel post 4793 is dated 2025-08-21 at 22:26:27 WITA. Its preview shows an audio attachment. The actual file has not yet been obtained for verification and transcription. The account above comes from my message written at the time.")),
             (("Документы и номера", "Documents and identifiers"), ("STPL/795/VIII/2025/Polsek Kuta Utara - номер обращения в полицию. Это отдельный эпизод после Палембанга. Тикеты DJI 9023665, 9306814 и 9347077 помогают найти переписку в архиве. При добавлении проверенной расшифровки здесь появятся временные метки и ссылка на оригинал.", "STPL/795/VIII/2025/Polsek Kuta Utara is a police complaint reference for a separate incident after Palembang. DJI support tickets 9023665, 9306814 and 9347077 locate the correspondence in my archive. A verified transcript will include timestamps and a link to the original.")),
         ],
     },

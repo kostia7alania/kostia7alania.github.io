@@ -63,6 +63,25 @@
       "limitation": "A registration record, with no established investigation outcome. Full original includes personal data and is held in my private archive."
     },
     {
+      "id": "bali-short-visit-audio",
+      "kind": "My original public Telegram audio post and an unreviewed machine transcription",
+      "source_url": "https://t.me/dvachers_travel_chat/4701",
+      "original_post_time_utc": "2025-08-06T12:51:13Z",
+      "original_post_time_wita": "2025-08-06T20:51:13+08:00",
+      "forwarded_copy_time_utc": "2025-08-08T13:48:54Z",
+      "date_correction": "The archived August 8 copy is a forward; the original post was published on August 6.",
+      "original_audio_bytes": 2496418,
+      "original_audio_duration_seconds": 121.2,
+      "original_audio_sha256": "ac1019f19b55c9576478b2e5c438d963ff5fceee66582a7348c4c7212600e7b2",
+      "transcript_url": "/field-notes/bali-visit-2025-08-06-asr.json",
+      "published_transcript_json_sha256": "1182d4f04774986d041a97c08398d19b73aaae378e5bcfa034fb9ccbabcd24da",
+      "transcript_model": "whisper-small-mlx",
+      "transcript_status": "machine_asr_unreviewed",
+      "segment_count": 48,
+      "verification": "Original post date independently checked in the public Telegram widget on 2026-12-14.",
+      "limitation": "Not checked against audio; accuracy is unmeasured and the transcript contains nonsensical phrases. Speakers are unidentified. No allegations or legal conclusions are inferred. Original media byte identity cannot be compared with the export because its audio was omitted."
+    },
+    {
       "id": "bali-immigration-conversation-account",
       "kind": "My contemporaneous Telegram recollection",
       "written_on": "2025-08-21",
@@ -81,6 +100,7 @@
     "https://www.youtube.com/watch?v=giEUNScth6c",
     "https://www.tiktok.com/@kostia7alania/video/7490176604665105682",
     "https://baliforum.ru/p/u-motoputeshestvennika-na-sumatre-ugnali-arendovannyy-bayk-istoriya-so-schastlivym-kontsom",
+    "https://t.me/dvachers_travel_chat/4701",
     "https://t.me/dvachers_travel_chat/4793",
     "https://www.mdpi.com/1424-8220/23/21/8934"
   ]

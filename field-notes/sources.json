@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-14",
+  "author": "Kostia Bazrov",
+  "scope": "Public references and selected first-person source descriptions for the Palembang and Bali records.",
+  "identifiers": {
+    "scooter_plate": "DK-5745-FDQ",
+    "drone_serial": "1581F6Z9C239E0037UP4",
+    "bali_complaint": "STPL/795/VIII/2025/Polsek Kuta Utara"
+  },
+  "owner_archive": [
+    {
+      "id": "telegram-first-located-appeal",
+      "kind": "Own post retained as a forward in my Telegram export",
+      "epoch": 1743636535,
+      "time_utc": "2025-04-02T23:28:55Z",
+      "time_wib": "2025-04-03T06:28:55+07:00",
+      "description": "Appeal to contact Pakegoo scooter rental and ask whether a tracker was fitted.",
+      "limitation": "The early post says Samosir. The police and court sources place the theft in Palembang. The export contains a forwarded copy.",
+      "export_sha256": "130c67059e321bac0b99f192b5423665794bc8d6b0939350a8fe06b4b2c2e9ad"
+    },
+    {
+      "id": "instagram-police-station",
+      "kind": "Own message in the 2025-07-25 Instagram snapshot",
+      "display_time": "Apr 03, 2025 4:07 am",
+      "text": "I was in police station",
+      "timezone": "Not established in the export",
+      "source_html_sha256": "8912c75f5574f1e18bb05aafa31289b3c37f29cda7b52445d296726a3bb2a8d9"
+    },
+    {
+      "id": "instagram-gojek-and-work-call",
+      "kind": "Own message in the 2025-07-25 Instagram snapshot",
+      "display_time": "Apr 03, 2025 4:23 am",
+      "text": "But now I'm on the way to hotel (gojek) and on conference Job call",
+      "timezone": "Not established in the export",
+      "source_html_sha256": "47328be6db7777b2f67b80f44a6b681a20e3f76a6ae69feceb91e9356bb3c1f1"
+    },
+    {
+      "id": "instagram-medan-arrival",
+      "kind": "Own message in the 2025-07-25 Instagram snapshot",
+      "display_time": "Apr 06, 2025 1:32 pm",
+      "text": "I just came to Medan on bus",
+      "timezone": "Not established in the export",
+      "source_html_sha256": "f983e2860c7e7802867cf6335a103a3e5c3082b42f296c602a5f45f0151e34f5"
+    },
+    {
+      "id": "dji-april-application-log",
+      "kind": "My DJI RC application log",
+      "date_wib": "2025-04-03",
+      "decoded_records": 14843,
+      "plaintext_sha256": "63506f5fe70a88b6638e6438c557fd230ed22375abecb99dcbcff1ff38f88cd1",
+      "drone_serial_exact_matches": 5,
+      "limitation": "The GPS belongs to the controller. The detailed FlightRecord v14 stream remains encrypted. A camera connection event alone does not identify the operator."
+    },
+    {
+      "id": "bali-police-complaint",
+      "kind": "My photograph of the STPL",
+      "reference": "STPL/795/VIII/2025/Polsek Kuta Utara",
+      "registered_on": "2025-08-05",
+      "discovery_reported_for": "2025-08-04 around 10:00 WITA",
+      "drone_serial_in_document": "1581F6Z9C239E0037UP4",
+      "original_image_sha256": "878f86b8359d767d40fd3c45f99c6ee2634ff5b35cfbf7f95c1ed5522e6afd40",
+      "limitation": "A registration record, with no established investigation outcome. Full original includes personal data and is held in my private archive."
+    },
+    {
+      "id": "bali-immigration-conversation-account",
+      "kind": "My contemporaneous Telegram recollection",
+      "written_on": "2025-08-21",
+      "related_public_audio": "https://t.me/dvachers_travel_chat/4793",
+      "audio_post_time_utc": "2025-08-21T14:26:27Z",
+      "transcript_status": "Audio bytes not yet obtained or transcribed",
+      "limitation": "The published description paraphrases my written recollection. It is not a verified transcript of another person's speech."
+    }
+  ],
+  "public_references": [
+    "https://sipp.pn-palembang.go.id/",
+    "https://oto.detik.com/catatan-pengendara-motor/d-7858749/viral-bule-rusia-kemalingan-honda-beat-di-palembang-lagi-touring-bali-danau-toba",
+    "https://www.suara.com/lifestyle/2025/04/07/163942/palembang-kembali-jadi-sorotan-viral-motor-wna-dicuri-netizen-serbu-kolom-komentar?page=2",
+    "https://sumsel.antaranews.com/berita/780737/polisi-palembang-tahan-pelaku-pencurian-motor-milik-wisatawan-rusia",
+    "https://sumselupdate.com/motornya-dapat-kembali-turis-wna-asal-rusia-sebut-kinerja-polisi-indonesia-powerful/",
+    "https://www.youtube.com/watch?v=giEUNScth6c",
+    "https://www.tiktok.com/@kostia7alania/video/7490176604665105682",
+    "https://baliforum.ru/p/u-motoputeshestvennika-na-sumatre-ugnali-arendovannyy-bayk-istoriya-so-schastlivym-kontsom",
+    "https://t.me/dvachers_travel_chat/4793",
+    "https://www.mdpi.com/1424-8220/23/21/8934"
+  ]
+}

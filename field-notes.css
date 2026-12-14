@@ -1,0 +1,443 @@
+.field-notes {
+  --field-accent: #e8bb78;
+}
+
+:root[data-theme="light"] .field-notes {
+  --field-accent: #815012;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .field-notes {
+    --field-accent: #815012;
+  }
+}
+
+.field-notes a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.field-intro {
+  position: relative;
+  padding-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.field-kicker, .field-date, .field-evidence-type {
+  font-size: .875rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.field-intro > h1, .field-article-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(4rem, 9.5vw, 9.3rem);
+  letter-spacing: -.075em;
+  line-height: .98;
+  margin-top: 1.1rem;
+  max-width: 12ch;
+}
+
+.field-deck {
+  font-size: clamp(1.1rem, 2.25vw, 1.5rem);
+  line-height: 1.5;
+  max-width: 65ch;
+  margin-top: 1.4rem;
+}
+
+.field-photo {
+  margin-top: 2rem;
+}
+
+.field-photo img {
+  width: 100%;
+  max-height: 31rem;
+  object-fit: cover;
+  border-radius: .2rem;
+}
+
+.field-photo figcaption, .field-caption, .field-evidence-photo figcaption {
+  font-size: .875rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: .6rem;
+}
+
+.field-reach {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 1.8rem 0;
+  margin-top: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.field-reach strong {
+  font: 500 clamp(2.8rem, 6vw, 5rem)/1 Georgia, "Times New Roman", serif;
+  color: var(--field-accent);
+  letter-spacing: -.05em;
+  white-space: nowrap;
+}
+
+.field-reach p {
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+.field-reach p a {
+  display: inline-block;
+  padding-top: .3rem;
+}
+
+.field-records, .field-method {
+  padding-block: clamp(2.7rem, 6vw, 5rem);
+}
+
+.field-section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.field-search {
+  display: grid;
+  gap: .4rem;
+  min-width: min(22rem, 100%);
+}
+
+.field-search label {
+  font-size: .875rem;
+}
+
+.field-search input {
+  width: 100%;
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--control-line);
+  border-radius: .35rem;
+  padding: .8rem;
+}
+
+.field-search-status {
+  margin-top: 1rem;
+}
+
+.field-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.6rem, 4vw, 3rem);
+  margin-top: 2rem;
+}
+
+.field-card {
+  border-top: 3px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.field-card h2, .field-article h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+
+.field-card h2 {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  margin-top: .65rem;
+}
+
+.field-card h2 a {
+  text-decoration: none;
+}
+
+.field-card p + p {
+  margin-top: .8rem;
+}
+
+.field-card-deck {
+  font-size: 1.25rem;
+  margin-top: .6rem;
+}
+
+.field-card > p:not(.field-date, .field-card-deck) {
+  color: var(--muted);
+}
+
+.field-card-id {
+  overflow-wrap: anywhere;
+}
+
+.field-read {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  margin-top: .7rem;
+  color: var(--link);
+  font-weight: 650;
+}
+
+.field-method {
+  padding-top: 0;
+}
+
+.field-method h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin-bottom: 1.2rem;
+}
+
+.field-method p {
+  max-width: 80ch;
+  color: var(--muted);
+  margin-top: .7rem;
+  overflow-wrap: anywhere;
+}
+
+.field-article {
+  padding-block: 2rem 4.5rem;
+}
+
+.field-back {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  color: var(--muted);
+}
+
+.field-article-header {
+  padding: 1.5rem 0 2.5rem;
+}
+
+.field-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  margin-top: 1.2rem;
+  max-width: 24ch;
+}
+
+.field-page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.5rem;
+  padding: .8rem 0;
+  border-block: 1px solid var(--line);
+  margin-bottom: 3rem;
+}
+
+.field-page-nav a {
+  padding-block: .5rem;
+}
+
+.field-article section > h2 {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  margin-bottom: 1.5rem;
+}
+
+.field-event {
+  display: grid;
+  grid-template-columns: minmax(10rem, .45fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.8rem;
+}
+
+.field-event-date {
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+.field-event h3 {
+  margin: .4rem 0 .8rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  letter-spacing: -.025em;
+}
+
+.field-event p:not(.field-evidence-type) {
+  max-width: 70ch;
+}
+
+.field-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.1rem;
+  margin-top: .8rem;
+  font-size: .9rem;
+  color: var(--link);
+}
+
+.field-decisions, .field-technical, .field-identifiers, .field-source-notes,
+.field-audio, .field-document {
+  padding-top: 2.5rem;
+  margin-top: 2rem;
+  border-top: 2px solid var(--line);
+}
+
+.field-table-scroll {
+  overflow-x: auto;
+}
+
+.field-table-scroll table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+}
+
+.field-table-scroll th, .field-table-scroll td {
+  padding: 1rem 1rem 1rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.field-table-scroll th {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.field-decisions > p, .field-audio > p {
+  margin-top: 1rem;
+  max-width: 78ch;
+}
+
+.field-measures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.field-measures strong {
+  display: block;
+  font: 500 clamp(2rem, 4vw, 3.6rem)/1.2 Georgia, "Times New Roman", serif;
+  color: var(--field-accent);
+}
+
+.field-measures span {
+  display: block;
+  margin-top: .35rem;
+  max-width: 25ch;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.field-evidence-photo {
+  max-width: 48rem;
+}
+
+.field-evidence-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.field-notes details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.field-notes summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding-right: 1.5rem;
+}
+
+.field-notes details p {
+  margin-top: 1rem;
+  max-width: 78ch;
+}
+
+.field-notes blockquote {
+  margin: 1.2rem 0;
+  padding: .1rem 1.3rem;
+  border-left: 3px solid var(--link);
+}
+
+.field-notes blockquote p {
+  margin-block: .5rem;
+}
+
+.field-identifiers ul {
+  padding-left: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.field-identifiers li {
+  margin-block: .8rem;
+}
+
+.field-related {
+  display: grid;
+  gap: .4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  text-decoration: none !important;
+}
+
+.field-related:hover {
+  background: var(--hover);
+}
+
+.field-related span, .field-related code {
+  font-size: .9rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.field-related strong {
+  font-size: 1.25rem;
+}
+
+.field-hash code {
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+
+.field-document dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, .55fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.field-document dt {
+  color: var(--muted);
+}
+
+.field-document dd {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .field-card-grid, .field-event, .field-document dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field-event {
+    gap: .5rem;
+  }
+
+  .field-reach {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+  }
+
+  .field-photo img {
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .field-measures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field-document dl > div {
+    gap: .25rem;
+  }
+}

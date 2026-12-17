@@ -5,7 +5,7 @@ REPO = 'https://github.com/kostia7alania/vuetweak'
 HOME = 'https://kostia7alania.ru/tools/vuetweak/'
 
 
-def render_vuetweak(lang):
+def render_vuetweak(lang, stylesheet):
     ru = lang == 'ru'
     def t(russian, english):
         return escape(russian if ru else english)
@@ -25,6 +25,9 @@ def render_vuetweak(lang):
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1218">
+  <style>html {{ background: #0c1218; color: #edf4f2 }}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
@@ -39,7 +42,7 @@ def render_vuetweak(lang):
   <meta property="og:image" content="{HOME}cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{prefix}mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}landing.css">
+  <link rel="stylesheet" href="{prefix}{stylesheet}">
   <script defer src="{prefix}cart.js"></script>
 </head>
 <body>

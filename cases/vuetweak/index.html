@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>VueTweak | Костя Базров</title>
+    <meta name="description" content="Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.">
+    <link rel="canonical" href="https://kostia7alania.ru/cases/vuetweak/">
+    <link rel="alternate" hreflang="ru" href="https://kostia7alania.ru/cases/vuetweak/">
+    <link rel="alternate" hreflang="en" href="https://kostia7alania.ru/en/cases/vuetweak/">
+    <link rel="alternate" hreflang="x-default" href="https://kostia7alania.ru/cases/vuetweak/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="VueTweak | Костя Базров">
+    <meta property="og:description" content="Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.">
+    <meta property="og:url" content="https://kostia7alania.ru/cases/vuetweak/">
+    <meta property="og:image" content="https://kostia7alania.ru/tools/vuetweak/cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script>
+(() => {
+  try {
+    const preference = localStorage.getItem("kostia-theme");
+    if (preference === "light" || preference === "dark") {
+      document.documentElement.dataset.theme = preference;
+      document.querySelector('meta[name="color-scheme"]').content = preference;
+    }
+  } catch {
+    // The system theme also works when local storage is unavailable.
+  }
+})();
+    </script>
+    <link rel="stylesheet" href="/style.css?v=53b050a28227">
+    <script src="/site.js?v=81f14a4cb30b" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">К содержимому</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">kb.</span>
+          <span>Костя Базров</span>
+        </a>
+        <nav class="site-nav" aria-label="Навигация">
+          <a href="/#work">Кейсы</a>
+          <a href="/#projects">Проекты</a>
+          <a href="/#about">Обо мне</a>
+          <a href="/field-notes/">Дела в дороге</a>
+        </nav>
+        <div class="header-controls">
+          <a class="language-link" href="/en/cases/vuetweak/" lang="en" hreflang="en" aria-label="EN (Read in English)">EN</a>
+          <label class="theme-control" data-theme-control hidden>
+            <span aria-hidden="true">◐</span>
+            <select data-theme-select aria-label="Тема сайта">
+              <option value="system">Авто</option>
+              <option value="dark">Тёмная</option>
+              <option value="light">Светлая</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="wrap case-main">
+      <article class="case-story case-story--vuetweak">
+        <a class="text-link case-back" href="/#work"><span aria-hidden="true">←</span> Все кейсы</a>
+        <header class="case-intro">
+          <p class="case-category">Расширение для Chrome</p>
+          <h1>VueTweak</h1>
+          <p class="case-summary">Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/tools/vuetweak/ru/">Открыть сайт VueTweak <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="https://github.com/kostia7alania/vuetweak">Исходники на GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+        <dl class="case-facts">
+          <div><dt>Моя роль</dt><dd>Архитектура и разработка расширения</dd></div>
+          <div><dt>Технологии</dt><dd>Chrome MV3, WXT, Vue 3, Nuxt UI, Tailwind CSS, TypeScript 7, FSD Lite</dd></div>
+          <div><dt>Что проверено</dt><dd>Правка и отмена на стенде с Vue 2 и 3</dd></div>
+        </dl>
+        <figure class="case-cover">
+          <img src="/tools/vuetweak/cover.png" alt="" width="1600" height="800" style="aspect-ratio: auto" fetchpriority="high">
+          <figcaption>Иллюстрация к кейсу</figcaption>
+        </figure>
+        <div class="case-flow">
+          <h2>Как это работает</h2>
+          <ol>
+          <li>Выбрать iframe на странице</li>
+          <li>Найти нужное поле в компоненте</li>
+          <li>Изменить и вернуть значение</li>
+          </ol>
+        </div>
+        <div class="case-narrative">
+          <section><h2>Задача</h2><p>Я отлаживал production-сборку приложения. Компонент работал внутри iframe, а привычные инструменты его не показывали. Хотелось выбрать фрейм прямо на странице и проверить, как интерфейс отреагирует на изменение одного поля.</p></section>
+          <section><h2>Мой вклад</h2><p>Сделал расширение, которое ищет компоненты в каждом доступном фрейме, если в сборке сохранились ссылки на экземпляры Vue. При наведении на компонент в боковой панели Chrome он подсвечивается на странице. Добавил поиск по ключу, пути и значению, закрепление полей и копирование их значений и путей. Выбранный экземпляр можно вручную передать в консоль DevTools.</p></section>
+          <section><h2>Результат</h2><p>В одном рабочем приложении расширение нашло 91 компонент. На стенде с production-сборками Vue 2 и Vue 3 во вложенных iframe счётчик на странице после правки изменился с 2 на 7, а после отмены вернулся к 2. Если приложение успело само изменить поле, VueTweak не перезапишет новое значение.</p></section>
+        </div>
+      </article>
+      <nav class="case-next" aria-label="Следующий кейс">
+        <a href="/cases/warehouse-interfaces/">
+          <span>Следующий кейс</span>
+          <strong>Складские интерфейсы</strong>
+          <span class="next-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </main>
+    <footer id="contact" class="site-footer">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2>Обсудим задачу</h2>
+            <p>Разработка интерфейсов, модернизация сайтов и автоматизация.</p>
+          </div>
+          <a class="button button-primary" href="https://t.me/Kostatuktuk">Написать в Telegram <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-bottom">
+          <span>© Костя Базров</span>
+          <nav aria-label="Профили и навигация">
+            <a href="https://github.com/kostia7alania">GitHub</a>
+            <a href="https://www.linkedin.com/in/kostia7alania/">LinkedIn</a>
+            <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

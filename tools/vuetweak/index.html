@@ -37,7 +37,7 @@
       <div class="intro">
         <h1 lang="en">Inspect. Tweak.<br>See it live.</h1>
         <p class="support">Vue 2 &amp; 3 in DEV and PROD.<br>Even in nested iframes.</p>
-        <p>Pick a component, edit its state and see the result on the page. Undo the change in one click.</p>
+        <p>A Chrome extension to inspect and edit Vue component state on the page. No rebuild or reload needed.</p>
         <div class="actions">
           <a class="download" href="https://github.com/kostia7alania/vuetweak/releases/latest/download/VueTweak-Chrome.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Chrome</a>
           <a class="quiet" href="#install">Install guide</a>
@@ -71,7 +71,7 @@
             </div>
           </div>
         </div>
-        <figcaption id="demo-caption">Cart demo. Try the + and − buttons to change the subtotal.</figcaption>
+        <figcaption id="demo-caption">Cart demo. Press + to add a $12 keycap, then try Undo.</figcaption>
       </figure>
     </section>
     <section id="inspector">
@@ -90,7 +90,7 @@
         </div>
         <figure>
           <a class="screenshot" href="./inspector.png" aria-label="Open full-size screenshot"><img loading="lazy" src="./inspector.png" width="1580" height="1170" alt="VueTweak with two iframes and a pinned data.count field"></a>
-          <figcaption>VueTweak on a test page running Vue 2 and Vue 3.</figcaption>
+          <figcaption>The test page has no Vue of its own. Each nested iframe contains two components, so the inspector reports four components and Vue in two of three frames.</figcaption>
         </figure>
       </div>
     </section>

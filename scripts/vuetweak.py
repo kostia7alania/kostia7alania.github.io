@@ -60,7 +60,7 @@ def render_vuetweak(lang, stylesheet):
       <div class="intro">
         <h1 lang="en">Inspect. Tweak.<br>See it live.</h1>
         <p class="support">{t('Vue 2 и 3 в DEV и PROD.', 'Vue 2 & 3 in DEV and PROD.')}<br>{t('Даже во вложенных iframe.', 'Even in nested iframes.')}</p>
-        <p>{t('Найди компонент, измени значение и проверь результат на странице. Отмени правку одним кликом.', 'Pick a component, edit its state and see the result on the page. Undo the change in one click.')}</p>
+        <p>{t('Расширение для Chrome. Меняй состояние компонентов Vue прямо на странице без пересборки и перезагрузки.', 'A Chrome extension to inspect and edit Vue component state on the page. No rebuild or reload needed.')}</p>
         <div class="actions">
           <a class="download" href="{download}">{download_icon}{t('Скачать для Chrome', 'Download for Chrome')}</a>
           <a class="quiet" href="#install">{t('Как установить', 'Install guide')}</a>
@@ -94,7 +94,7 @@ def render_vuetweak(lang, stylesheet):
             </div>
           </div>
         </div>
-        <figcaption id="demo-caption">{t('Демо корзины. Измени количество кнопками + и −.', 'Cart demo. Try the + and − buttons to change the subtotal.')}</figcaption>
+        <figcaption id="demo-caption">{t('Демо корзины. Нажми +, чтобы добавить клавишу за $12. Затем отмени правку.', 'Cart demo. Press + to add a $12 keycap, then try Undo.')}</figcaption>
       </figure>
     </section>
     <section id="inspector">
@@ -113,7 +113,7 @@ def render_vuetweak(lang, stylesheet):
         </div>
         <figure>
           <a class="screenshot" href="./inspector.png" aria-label="{t('Открыть снимок панели в полном размере','Open full-size screenshot')}"><img loading="lazy" src="./inspector.png" width="1580" height="1170" alt="{t('Окно VueTweak с двумя iframe и закреплённым полем data.count', 'VueTweak with two iframes and a pinned data.count field')}"></a>
-          <figcaption>{t('Панель VueTweak на тестовой странице с Vue 2 и Vue 3.', 'VueTweak on a test page running Vue 2 and Vue 3.')}</figcaption>
+          <figcaption>{t('Тестовая страница без Vue содержит два вложенных iframe. В каждом по два компонента. Отсюда в панели 4 компонента и 2 из 3 фреймов с Vue.', 'The test page has no Vue of its own. Each nested iframe contains two components, so the inspector reports four components and Vue in two of three frames.')}</figcaption>
         </figure>
       </div>
     </section>

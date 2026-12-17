@@ -33,7 +33,7 @@
     </script>
     <link rel="stylesheet" href="/style.css?v=53b050a28227">
     <script src="/site.js?v=81f14a4cb30b" defer></script>
-    <link rel="stylesheet" href="/assets/vuetweak/case.css?v=7fbaf3da59b0">
+    <link rel="stylesheet" href="/assets/vuetweak/case.css?v=844fac05e8ef">
   </head>
   <body id="top">
     <a class="skip" href="#main">К содержимому</a>
@@ -70,20 +70,21 @@
             <p class="case-category">Расширение для Chrome · Vue 2 &amp; 3</p>
             <h1><img src="/tools/vuetweak/mark.svg" alt="" width="96" height="96">VueTweak</h1>
             <p class="case-summary">На портале работало приложение на Vue. Инспектор InstaVue показывал <samp>No Vue apps detected</samp>.</p>
-            <p>Мне нужно было поменять одно поле в проде, внутри iframe. Я написал расширение для Chrome. На том же портале оно нашло 91 компонент.</p>
+            <p>Мне нужно было проверить, как изменится интерфейс, если поменять одно поле внутри iframe. Пересобирать приложение в проде ради этого не хотелось. Я написал расширение для Chrome. На этом портале оно нашло 91 компонент.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="/tools/vuetweak/ru/">Сайт VueTweak и демо <span aria-hidden="true">→</span></a>
               <a class="button button-secondary" href="https://github.com/kostia7alania/vuetweak">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </header>
           <div class="vt-tour" role="group" aria-label="Снимки инспектора по шагам">
+            <p class="vt-label">Тестовая страница. Как я поменял счётчик с 2 на 7</p>
               <input type="radio" id="shot-before" name="shot" aria-describedby="caption-before" checked>
               <label for="shot-before">Поле</label>
               <figure>
                 <a href="/assets/vuetweak/ru-before.png" aria-label="Открыть снимок в полном размере">
                   <img src="/assets/vuetweak/ru-before.png" width="1580" height="1170" alt="VueTweak · Counter · Поле" fetchpriority="high">
                 </a>
-                <figcaption id="caption-before">Выбрал Counter во втором iframe и закрепил setup.count. На странице сейчас 2.</figcaption>
+                <figcaption id="caption-before">Я выбрал Counter внутри второго iframe. Справа у него поле setup.count со значением 2. Нажми Правка, чтобы увидеть редактор.</figcaption>
               </figure>
               <input type="radio" id="shot-edit" name="shot" aria-describedby="caption-edit">
               <label for="shot-edit">Правка</label>
@@ -114,7 +115,7 @@
         <dl class="case-facts">
           <div><dt>Моя работа</dt><dd>Интерфейс, фирменный знак и разработка</dd></div>
           <div><dt>Стек</dt><dd>Manifest V3, WXT, Vue 3, Nuxt UI, TypeScript</dd></div>
-          <div><dt>На тестовой странице</dt><dd>4 компонента в двух вложенных iframe</dd></div>
+          <div><dt>Что проверил</dt><dd>Правка и отмена в production без перезагрузки страницы</dd></div>
         </dl>
         <section class="vt-section">
           <div class="vt-copy">
@@ -133,7 +134,7 @@
                 <code>setup.count <strong>2 → 7 → 2</strong></code>
               </div>
             </div>
-            <figcaption>Схема тестовой страницы. Обе версии Vue собраны для production. Вызовы API расширений Chrome на стенде имитируются.</figcaption>
+            <figcaption>На скриншотах выше тестовая страница. Сама страница без Vue, внутри неё два вложенных iframe. В каждом по два компонента. Поэтому в панели 4 компонента и 2 из 3 фреймов с Vue. На стенде обе сборки production, вызовы API Chrome имитируются.</figcaption>
           </figure>
         </section>
         <section class="vt-section vt-work">

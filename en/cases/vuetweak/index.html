@@ -33,7 +33,7 @@
     </script>
     <link rel="stylesheet" href="/style.css?v=53b050a28227">
     <script src="/site.js?v=81f14a4cb30b" defer></script>
-    <link rel="stylesheet" href="/assets/vuetweak/case.css?v=7fbaf3da59b0">
+    <link rel="stylesheet" href="/assets/vuetweak/case.css?v=844fac05e8ef">
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -70,20 +70,21 @@
             <p class="case-category">Chrome extension · Vue 2 &amp; 3</p>
             <h1><img src="/tools/vuetweak/mark.svg" alt="" width="96" height="96">VueTweak</h1>
             <p class="case-summary">I had a Vue app open on a production portal. The InstaVue inspector said <samp>No Vue apps detected</samp>.</p>
-            <p>The app was inside an iframe. I wrote a Chrome extension to try a state change without rebuilding the app. It found 91 components on that same portal.</p>
+            <p>I needed to see how the UI would react if I changed one field inside an iframe, without rebuilding the production app. I wrote a Chrome extension. It found 91 components on that same portal.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="/tools/vuetweak/">Website and live demo <span aria-hidden="true">→</span></a>
               <a class="button button-secondary" href="https://github.com/kostia7alania/vuetweak">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </header>
           <div class="vt-tour" role="group" aria-label="Step-by-step inspector screenshots">
+            <p class="vt-label">Test page walkthrough. Changing a counter from 2 to 7</p>
               <input type="radio" id="shot-before" name="shot" aria-describedby="caption-before" checked>
               <label for="shot-before">Inspect</label>
               <figure>
                 <a href="/assets/vuetweak/en-before.png" aria-label="View full-size screenshot">
                   <img src="/assets/vuetweak/en-before.png" width="1580" height="1170" alt="VueTweak · Counter · Inspect" fetchpriority="high">
                 </a>
-                <figcaption id="caption-before">I selected Counter in the second iframe and pinned setup.count. The page shows 2.</figcaption>
+                <figcaption id="caption-before">I selected Counter in the second iframe. Its setup.count field on the right reads 2. Choose Edit to see the inline editor.</figcaption>
               </figure>
               <input type="radio" id="shot-edit" name="shot" aria-describedby="caption-edit">
               <label for="shot-edit">Edit</label>
@@ -114,7 +115,7 @@
         <dl class="case-facts">
           <div><dt>My work</dt><dd>Product design, identity and engineering</dd></div>
           <div><dt>Stack</dt><dd>Manifest V3, WXT, Vue 3, Nuxt UI, TypeScript</dd></div>
-          <div><dt>On the test page</dt><dd>4 components across two nested iframes</dd></div>
+          <div><dt>What I tested</dt><dd>Editing and undoing changes in production without a page reload</dd></div>
         </dl>
         <section class="vt-section">
           <div class="vt-copy">
@@ -133,7 +134,7 @@
                 <code>setup.count <strong>2 → 7 → 2</strong></code>
               </div>
             </div>
-            <figcaption>Test page structure. Both Vue apps run production builds. The fixture simulates Chrome extension APIs.</figcaption>
+            <figcaption>The screenshots show a test page with no Vue in the outer document. Two nested iframes each contain two components. That makes four components across two of the three frames. Both apps run production builds. The fixture simulates Chrome extension APIs.</figcaption>
           </figure>
         </section>
         <section class="vt-section vt-work">

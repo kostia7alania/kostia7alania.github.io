@@ -1,11 +1,23 @@
-.case-story--vuetweak {
-  --case-accent: var(--link);
-  --accent: #62e4b7;
+/* Loaded only on the two VueTweak case pages. */
+:root[data-theme="dark"] {
+  --bg: var(--vt-bg);
+  --surface: var(--vt-panel);
+  --hover: var(--vt-raised);
+  --ink: var(--vt-ink);
+  --line: var(--vt-line);
+  --muted: var(--vt-text);
+  --link: var(--vt-mint);
+  --accent: var(--vt-mint);
+  --accent-ink: var(--vt-dark);
   --accent-hover: #8ceccc;
-  --accent-ink: #0c1718;
 }
 
-:root[data-theme="dark"] .case-story--vuetweak { --link: #62e4b7 }
+.case-story--vuetweak {
+  --case-accent: var(--link);
+  --accent: var(--vt-mint);
+  --accent-hover: #8ceccc;
+  --accent-ink: var(--vt-dark);
+}
 
 .vt-intro, .vt-section, .vt-end {
   display: grid;
@@ -19,7 +31,7 @@
   align-items: center;
   font-size: clamp(3.25rem, 5.6vw, 5.3rem);
   line-height: 1;
-  letter-spacing: -.06em;
+  letter-spacing: -.033em;
   margin: .6rem 0 1.45rem -.12em;
 }
 
@@ -65,14 +77,14 @@
   height: auto;
   border-radius: .8rem;
   border: 1px solid var(--line);
-  background: #101820;
+  background: var(--vt-panel);
 }
 .case-story--vuetweak figcaption { font-size: .92rem; color: var(--muted); line-height: 1.45; margin-top: .8rem }
 .vt-tour figcaption { min-height: 4.35em }
 .case-story--vuetweak .case-facts { margin: 2.2rem 0 0; gap: 2rem; padding-block: 1.45rem }
 .case-story--vuetweak .case-facts dd { font-weight: 570; max-width: 33ch }
 .vt-section { padding-block: clamp(2.5rem, 5.4vw, 5.3rem); border-bottom: 1px solid var(--line) }
-.vt-section h2, .vt-end h2 { font-size: clamp(1.85rem, 3.1vw, 2.9rem); text-wrap: balance; letter-spacing: -.045em }
+.vt-section h2, .vt-end h2 { font-size: clamp(1.85rem, 3.1vw, 2.9rem); text-wrap: balance; letter-spacing: -.028em }
 .vt-copy a { margin-top: 1rem }
 .vt-copy code, .vt-table code { color: var(--link); font-size: .96em; white-space: nowrap }
 .vt-frame {
@@ -80,13 +92,13 @@
   border: 1px solid #776fa9;
   border-radius: .75rem;
   padding: clamp(1rem, 2vw, 1.85rem);
-  color: #c0b8ff;
-  font: 500 clamp(.84rem, 1.28vw, 1.07rem)/1.5 ui-monospace, Menlo, monospace;
+  color: var(--vt-iris);
+  font: 500 clamp(.84rem, 1.28vw, 1.07rem)/1.5 var(--vt-mono);
 }
 .vt-frame > div:first-child { display: flex; justify-content: space-between; gap: .25rem; flex-wrap: wrap }
-.vt-frame code { display: block; margin-top: .95rem; color: #edf4f2; font: inherit }
-.vt-frame .vt-frame { background: #102725; border-color: #439a7d; color: #62e4b7; margin: 1.8rem 0 0 clamp(.4rem, 3vw, 3rem) }
-.vt-frame code strong { color: #62e4b7; white-space: nowrap }
+.vt-frame code { display: block; margin-top: .95rem; color: var(--vt-ink); font: inherit }
+.vt-frame .vt-frame { background: #102725; border-color: #439a7d; color: var(--vt-mint); margin: 1.8rem 0 0 clamp(.4rem, 3vw, 3rem) }
+.vt-frame code strong { color: var(--vt-mint); white-space: nowrap }
 .vt-work { grid-template-columns: minmax(0, 1.11fr) minmax(0, .89fr) }
 .vt-work figure { grid-area: 1 / 1 }
 .vt-table { width: 100%; border-collapse: collapse; table-layout: fixed; line-height: 1.35 }
@@ -94,15 +106,15 @@
 .vt-table th, .vt-table td { border-bottom: 1px solid var(--line); padding: .85rem .4rem .85rem 0; text-align: center }
 .vt-table th { color: var(--muted); font-size: .95rem; font-weight: 500; overflow-wrap: break-word }
 .vt-table th:first-child { text-align: left; width: 38% }
-.vt-table td { font: 600 1.3rem ui-monospace, Menlo, monospace }
+.vt-table td { font: 600 1.3rem var(--vt-mono) }
 .vt-table tbody tr:last-child td { color: var(--link) }
-.vt-identity { padding: clamp(1.25rem, 3.5vw, 3.2rem); background: #101820; border-radius: .85rem; color: #edf4f2 }
+.vt-identity { padding: clamp(1.25rem, 3.5vw, 3.2rem); background: var(--vt-panel); border-radius: .85rem; color: var(--vt-ink) }
 .vt-icons { display: flex; gap: .6rem; align-items: end; justify-content: space-between; padding-bottom: 2rem; border-bottom: 1px solid #30404c }
 .vt-icons figure { display: grid; justify-items: center }
 .vt-icons img { max-width: none }
 .vt-icons figcaption { color: #a7b7c5; font-family: ui-monospace, monospace; white-space: nowrap }
 .vt-identity p { font-size: clamp(1.35rem, 2.4vw, 2.3rem); margin: 1.5rem 0 .3rem; font-weight: 720; line-height: 1.17; letter-spacing: -.04em }
-.vt-identity > span { color: #62e4b7; line-height: 1.4; display: block }
+.vt-identity > span { color: var(--vt-mint); line-height: 1.4; display: block }
 .vt-end { grid-template-columns: 1fr auto; margin-block: clamp(2.5rem,5vw,5rem) }
 @media (max-width: 940px) {
   .vt-intro, .vt-section, .vt-end { grid-template-columns: minmax(0, 1fr) }
@@ -121,4 +133,15 @@
   .vt-table th:first-child { width: 34% }
   .vt-icons { display: grid; grid-template-columns: repeat(3, 1fr) }
   .vt-icons figure:last-child { grid-column: 1 / -1; grid-row: 1; margin-bottom: .4rem }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .vt-tour label, .vt-tour img, .vt-zoom img, .vt-icons img {
+    transition: color .15s ease-out, border-color .15s ease-out, transform .18s ease-out;
+  }
+  .vt-tour input:checked + label + figure { animation: vt-switch .18s ease-out }
+  .vt-tour a:hover img, .vt-zoom:hover img { border-color: var(--link) }
+  .vt-icons figure:hover img { transform: translateY(-4px) }
+  @keyframes vt-switch { from { opacity: .55; transform: translateY(4px) } }
 }

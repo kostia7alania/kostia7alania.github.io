@@ -27,6 +27,8 @@ python3 scripts/build_site.py --check
 
 Edit the English and Russian landing pages in `scripts/vuetweak.py`. Keep their
 assets in `tools/vuetweak/` and regenerate both pages with the commands above.
+The [Vue 3 and Nuxt UI demo](scripts/vuetweak-demo/README.md) uses the same palette and artwork as the extension.
+Rebuild its assets from the extension checkout before regenerating HTML when the demo or branding changes.
 The interactive case study lives in `scripts/vuetweak_case.py` and `assets/vuetweak/`.
 The portfolio serves the landing pages at `/tools/vuetweak/` and `/tools/vuetweak/ru/`.
 The extension repository serves a separate copy from its `gh-pages` branch.

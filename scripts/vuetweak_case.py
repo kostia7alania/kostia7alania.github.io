@@ -27,7 +27,7 @@ def render_vuetweak_case(case, lang):
     for key, label, caption in shots:
         src = f"/assets/vuetweak/{lang}-{key}.png"
         checked = " checked" if key == "before" else ""
-        priority = 'fetchpriority="high"' if checked else 'loading="lazy"'
+        priority = 'fetchpriority="high"' if checked else 'fetchpriority="low"'
         gallery.append(f'''              <input type="radio" id="shot-{key}" name="shot" aria-describedby="caption-{key}"{checked}>
               <label for="shot-{key}">{label}</label>
               <figure>
@@ -85,8 +85,8 @@ def render_vuetweak_case(case, lang):
         <section class="vt-section vt-work">
           <div class="vt-copy">
             <h2>{t('Как не потерять нужное поле', 'Keeping one field in sight')}</h2>
-            <p>{t('Слева я собрал дерево фреймов и компонентов. Наводишь на строку, и на странице подсвечивается нужный элемент. Справа можно переключить флаг одним кликом или отредактировать JSON прямо в строке.', 'On the left, hover over a component in the tree to outline it on the page. On the right, toggle a flag with one click or edit JSON in the row without losing your place.')}</p>
-            <p>{t('Поле можно найти по имени, пути или значению и закрепить над списком. Когда снова открываешь окно на том же компоненте, расширение читает значение заново. В сессии Chrome хранятся путь и идентификаторы. Содержимое поля остаётся в приложении.', 'Search by key, path or value, then pin a field above the list. Reopen the popup on the same live component and it reads a fresh value. Chrome session storage holds the path and identifiers. The value stays in the app.')}</p>
+            <p>{t('Нажми / и начни вводить имя компонента или адрес iframe. Наведи курсор на строку дерева, и расширение подсветит элемент на странице. В панели состояния можно переключить флаг одним кликом или отредактировать JSON прямо в строке.', 'Press / to search by component name or frame URL. Hover over a tree row to highlight its element on the page. In the state panel you can toggle a flag in one click or edit JSON right in the row.')}</p>
+            <p>{t('Поле можно найти по имени, пути или значению и закрепить над списком. После перезагрузки VueTweak сверяет адреса фреймов и путь в дереве компонентов. Если совпадение однозначное, закреплённая строка возвращается со свежим значением. Старую правку расширение повторно не применяет.', 'Search by key, path or value, then pin a field above the list. After a reload VueTweak matches the frame URLs and component path. A unique match brings back the pin with the current value. VueTweak never replays an earlier edit.')}</p>
             <p>{t('Для сложных случаев можно скопировать путь или передать выбранный компонент в консоль этого фрейма под именем', 'For a closer look, copy the path or expose the selected component in that frame’s console as')} <code>window.$vs0</code>.</p>
           </div>
           <figure>
@@ -129,7 +129,7 @@ def render_vuetweak_case(case, lang):
         <div class="vt-end">
           <div>
             <h2>{t('Попробуй на корзине', 'Try it on a shopping cart')}</h2>
-            <p>{t('Поменяй количество в демо и посмотри, как меняется сумма. Устанавливать расширение для этого не нужно.', 'Change the quantity and watch the subtotal update. The demo runs without the extension.')}</p>
+            <p>{t('Корзина с клавишами работает на Vue 3 внутри двух iframe. Смени цвет, включи подсветку или добавь третью клавишу. Если расширение уже установлено, найди CartItem и поменяй setup.quantity прямо из панели.', 'The Vue 3 cart runs inside two nested iframes. Pick a color, toggle the backlight or add a third key. With VueTweak installed, find CartItem and edit setup.quantity in the extension.')}</p>
           </div>
-          <a class="button button-primary" href="{landing}">{t('Открыть сайт VueTweak', 'Visit the VueTweak website')} <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="{landing}#demo">{t('Попробовать демо', 'Try the live demo')} <span aria-hidden="true">→</span></a>
         </div>'''

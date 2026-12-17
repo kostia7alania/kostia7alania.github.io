@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0c1218">
-  <style>html { background: #0c1218; color: #edf4f2 }</style>
+  <meta name="theme-color" content="#0b1014">
+  <style>html { background: #0b1014; color: #eff5f3 }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VueTweak | Vue 2 и 3 в DEV и PROD, даже во вложенных iframe</title>
   <meta name="description" content="Меняй состояние Vue 2 и 3 в DEV и PROD, даже во вложенных iframe. Расширение Chrome с поиском компонентов и отменой правок.">
@@ -19,81 +19,77 @@
   <meta property="og:image" content="https://kostia7alania.ru/tools/vuetweak/cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../landing.css?v=1f2b3c20ae00">
-  <script defer src="../cart.js"></script>
+  <link rel="stylesheet" href="../tokens.css?v=d4fcc79c8a07">
+  <link rel="stylesheet" href="../landing.css?v=ec53276f9361">
+  <link rel="license" href="../licenses.txt">
+  <script defer src="../motion.js?v=f315d4f335f3"></script>
 </head>
-<body>
-  <header class="wrap">
-    <a class="brand" href="./"><img src="../mark.svg" width="48" height="48" alt="">VueTweak</a>
-    <nav aria-label="Навигация">
-      <a class="tour" href="#inspector">Инспектор</a>
-      <a href="#install">Установка</a>
-      <a href="https://github.com/kostia7alania/vuetweak">GitHub</a>
-      <a class="language" href="../" hreflang="en" lang="en" aria-label="English">EN</a>
-    </nav>
+<body id="top">
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="../mark.svg" width="46" height="46" alt="">VueTweak</a>
+      <nav aria-label="Навигация">
+        <a href="#demo">Демо</a>
+        <a href="#inspector">Инспектор</a>
+        <a href="#install">Установка</a>
+      </nav>
+      <div class="utilities">
+        <a href="https://github.com/kostia7alania/vuetweak">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="language" href="../" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+    </div>
   </header>
   <main>
     <section class="hero wrap">
       <div class="intro">
-        <h1 lang="en">Inspect. Tweak.<br>See it live.</h1>
+        <h1 lang="en">Inspect. <span>Tweak.</span> <em>See it live.</em></h1>
         <p class="support">Vue 2 и 3 в DEV и PROD.<br>Даже во вложенных iframe.</p>
-        <p>Расширение для Chrome. Меняй состояние компонентов Vue прямо на странице без пересборки и перезагрузки.</p>
+        <p class="summary">Меняй состояние компонентов Vue прямо в Chrome. Результат виден сразу, без пересборки.</p>
         <div class="actions">
           <a class="download" href="https://github.com/kostia7alania/vuetweak/releases/latest/download/VueTweak-Chrome.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать для Chrome</a>
-          <a class="quiet" href="#install">Как установить</a>
+          <a class="quiet" href="#install">Как установить <span aria-hidden="true">↓</span></a>
         </div>
         <small>ZIP для ручной установки в Chrome 116 и новее</small>
       </div>
-      <figure class="lab" id="demo" aria-labelledby="demo-caption">
-        <div class="sample">
-          <div class="bar"><span class="dots" aria-hidden="true"></span><span>Checkout.vue</span><b>Vue 2</b></div>
-          <div class="cart">
-            <div class="frame"><span>iframe</span><span>CartItem.vue</span><b>Vue 3</b></div>
-            <div class="product">
-              <img src="../keycap.svg" width="110" height="105" alt="">
-              <div><strong>Клавиша V</strong><span><output id="units">2</output> × $12</span></div>
-              <output id="total" aria-label="Сумма">$24</output>
-            </div>
-          </div>
-        </div>
-        <div class="editor">
-          <div class="bar">
-            <img src="../mark.svg" width="33" height="33" alt="">
-            <strong>VueTweak</strong><span class="path">/ CartItem</span>
-            <button id="undo" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a7 7 0 0 1 7 7"/></svg>Отменить</button>
-          </div>
-          <div class="row">
-            <code>setup.<b>quantity</b></code>
-            <div class="stepper">
-              <button type="button" id="subtract" aria-label="Уменьшить количество">−</button>
-              <output id="quantity" aria-label="quantity">2</output>
-              <button type="button" id="add" aria-label="Увеличить количество">+</button>
-            </div>
-          </div>
-        </div>
-        <figcaption id="demo-caption">Демо корзины. Нажми +, чтобы добавить клавишу за $12. Затем отмени правку.</figcaption>
+      <figure class="lab" id="demo">
+        <iframe title="Интерактивная корзина VueTweak" src="checkout.html" width="620" height="550"></iframe>
+        <figcaption>Демо в двух iframe. Нажми +, смени цвет или коснись клавиш.</figcaption>
       </figure>
     </section>
     <section id="inspector">
       <div class="wrap detail">
         <div class="description">
-          <h2>Как найти нужный компонент</h2>
-          <p>Я сделал VueTweak, когда на рабочем портале привычные инструменты не увидели приложение внутри iframe. Мне нужно было посмотреть состояние в production без пересборки.</p>
-          <dl>
-            <dt>Выбери фрейм на странице</dt>
-            <dd>В боковой панели нажми Выбрать фрейм и кликни внутри него. Наведи курсор на компонент в дереве, и расширение подсветит его на странице.</dd>
-            <dt>Закрепи поле</dt>
-            <dd>Ищи по ключу, пути или значению. Закрепи поле и закрой окно. Когда снова откроешь тот же компонент, увидишь текущее значение. Можно скопировать его или путь, а сам компонент передать в консоль фрейма через <code>window.$vs0</code>.</dd>
-            <dt>Проверь правку</dt>
-            <dd>Измени props, data или setup и проверь результат. Можно вернуть прежнее значение, пока приложение само не изменило его.</dd>
-          </dl>
+          <h2>Что внутри iframe?</h2>
+          <p>На рабочем портале привычные инструменты пропустили Vue внутри iframe. Я написал VueTweak, чтобы добраться до компонента прямо в проде.</p>
+          <div class="steps" role="group" aria-label="Обзор панели">
+            <button type="button" data-step="tree" aria-pressed="true">
+              <strong>Найди компонент</strong>
+              <span>Нажми / и введи имя компонента или адрес фрейма. Наведи на строку, чтобы увидеть элемент на странице.</span>
+            </button>
+            <button type="button" data-step="pin" aria-pressed="false">
+              <strong>Закрепи поле</strong>
+              <span>Нажми на булавку у data.count. Значение останется над списком, пока ты изучаешь другие поля.</span>
+            </button>
+            <button type="button" data-step="undo" aria-pressed="false">
+              <strong>Проверь правку и отмени её</strong>
+              <span>Впиши 7 в count и сохрани. Страница сразу обновится. Кнопка отмены покажет путь к полю, которое можно вернуть.</span>
+            </button>
+          </div>
+          <a class="case-link" href="https://kostia7alania.ru/cases/vuetweak/">Как устроен VueTweak <span aria-hidden="true">↗</span></a>
         </div>
         <figure>
-          <a class="screenshot" href="./inspector.png" aria-label="Открыть снимок панели в полном размере"><img loading="lazy" src="./inspector.png" width="1580" height="1170" alt="Окно VueTweak с двумя iframe и закреплённым полем data.count"></a>
-          <figcaption>Тестовая страница без Vue содержит два вложенных iframe. В каждом по два компонента. Отсюда в панели 4 компонента и 2 из 3 фреймов с Vue.</figcaption>
+          <a class="screenshot" href="./inspector.png" data-view="tree" aria-label="Увеличить снимок панели">
+            <img loading="lazy" src="./inspector.png" width="1580" height="1170" alt="Панель VueTweak с DemoCard и закреплённым полем data.count">
+            <span class="target" aria-hidden="true"></span>
+            <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m0 6v5h5m6 0h5v-5m0-6V4h-5"/></svg></span>
+          </a>
+          <figcaption>На снимке тестовая страница без Vue. В ней два вложенных iframe, в каждом по два компонента. Всего четыре.</figcaption>
         </figure>
       </div>
     </section>
+    <dialog id="zoom" aria-label="Снимок инспектора">
+      <button type="button" autofocus aria-label="Закрыть">×</button>
+    </dialog>
     <section class="wrap setup" id="install">
       <div>
         <h2>Установка в Chrome</h2>
@@ -102,8 +98,9 @@
       <div>
         <ol>
           <li>Распакуй архив в папку, которую оставишь на компьютере.</li>
-          <li>Открой <code>chrome://extensions</code> и включи режим разработчика.</li>
+          <li>Открой <button type="button" class="copy" aria-label="Скопировать chrome://extensions"><code>chrome://extensions</code><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H3V3h12v2"/></svg></button> и включи режим разработчика.<span class="copied" role="status"></span></li>
           <li>Нажми <strong>Загрузить распакованное расширение</strong> и выбери папку с <code>manifest.json</code>.</li>
+          <li>Открой VueTweak на этой странице. Нажми /, найди CartItem в <a href="#demo">демо</a>. Поставь <code>setup.quantity</code> равным 3. Появится третья клавиша. Чтобы вернуть две, нажми Отменить в расширении.</li>
         </ol>
         <details>
           <summary>Как открыть iframe с другого сайта?</summary>
@@ -111,15 +108,16 @@
         </details>
         <details>
           <summary>Что происходит с данными?</summary>
-          <p>VueTweak работает в браузере без телеметрии. До перезапуска Chrome или перезагрузки расширения хранятся пути закреплённых полей и идентификаторы компонентов, без значений. Правка может запустить запросы приложения. Отмена вернёт значение поля, но не отзовёт запрос. Переданная в Console ссылка доступна странице, пока ты её не освободишь или не перезагрузишь страницу.</p>
+          <p>VueTweak работает в браузере без телеметрии. Chrome хранит пути закреплённых полей и идентификаторы компонентов без их значений. При перезапуске Chrome, перезагрузке или обновлении расширения закрепления сбрасываются. Правка может запустить запросы приложения. Отмена вернёт значение поля, но не отзовёт запрос. Переданная в Console ссылка доступна странице, пока ты её не освободишь или не перезагрузишь страницу.</p>
         </details>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a href="https://kostia7alania.ru/cases/vuetweak/">Как я сделал VueTweak</a>
+    <a class="brand" href="#top"><img src="../mark.svg" width="42" height="42" alt="">VueTweak</a>
     <a href="https://github.com/kostia7alania/vuetweak/releases">Версии</a>
     <a href="https://github.com/kostia7alania/vuetweak/issues">Сообщить об ошибке</a>
+    <a href="#top">Наверх ↑</a>
   </footer>
 </body>
 </html>

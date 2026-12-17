@@ -1,0 +1,13 @@
+:root {
+  --vt-bg: #0b1014;
+  --vt-panel: #11191f;
+  --vt-raised: #19232b;
+  --vt-ink: #eff5f3;
+  --vt-text: #c4d1d8;
+  --vt-muted: #99adb9;
+  --vt-line: #2c3b45;
+  --vt-mint: #62e4b7;
+  --vt-dark: #071b16;
+  --vt-iris: #afa5ff;
+  --vt-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}

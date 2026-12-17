@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
     <title>VueTweak | Костя Базров</title>
-    <meta name="description" content="Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.">
+    <meta name="description" content="Расширение для Chrome. Поиск компонентов, правка состояния и отмена в Vue 2 и 3. В DEV и PROD, даже во вложенных iframe.">
     <link rel="canonical" href="https://kostia7alania.ru/cases/vuetweak/">
     <link rel="alternate" hreflang="ru" href="https://kostia7alania.ru/cases/vuetweak/">
     <link rel="alternate" hreflang="en" href="https://kostia7alania.ru/en/cases/vuetweak/">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="VueTweak | Костя Базров">
-    <meta property="og:description" content="Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.">
+    <meta property="og:description" content="Расширение для Chrome. Поиск компонентов, правка состояния и отмена в Vue 2 и 3. В DEV и PROD, даже во вложенных iframe.">
     <meta property="og:url" content="https://kostia7alania.ru/cases/vuetweak/">
     <meta property="og:image" content="https://kostia7alania.ru/tools/vuetweak/cover.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -33,6 +33,7 @@
     </script>
     <link rel="stylesheet" href="/style.css?v=53b050a28227">
     <script src="/site.js?v=81f14a4cb30b" defer></script>
+    <link rel="stylesheet" href="/assets/vuetweak/case.css?v=7fbaf3da59b0">
   </head>
   <body id="top">
     <a class="skip" href="#main">К содержимому</a>
@@ -64,36 +65,130 @@
     <main id="main" tabindex="-1" class="wrap case-main">
       <article class="case-story case-story--vuetweak">
         <a class="text-link case-back" href="/#work"><span aria-hidden="true">←</span> Все кейсы</a>
-        <header class="case-intro">
-          <p class="case-category">Расширение для Chrome</p>
-          <h1>VueTweak</h1>
-          <p class="case-summary">Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="/tools/vuetweak/ru/">Открыть сайт VueTweak <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="https://github.com/kostia7alania/vuetweak">Исходники на GitHub <span aria-hidden="true">↗</span></a>
+        <div class="vt-intro">
+          <header>
+            <p class="case-category">Расширение для Chrome · Vue 2 &amp; 3</p>
+            <h1><img src="/tools/vuetweak/mark.svg" alt="" width="96" height="96">VueTweak</h1>
+            <p class="case-summary">На портале работало приложение на Vue. Инспектор InstaVue показывал <samp>No Vue apps detected</samp>.</p>
+            <p>Мне нужно было поменять одно поле в проде, внутри iframe. Я написал расширение для Chrome. На том же портале оно нашло 91 компонент.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="/tools/vuetweak/ru/">Сайт VueTweak и демо <span aria-hidden="true">→</span></a>
+              <a class="button button-secondary" href="https://github.com/kostia7alania/vuetweak">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </header>
+          <div class="vt-tour" role="group" aria-label="Снимки инспектора по шагам">
+              <input type="radio" id="shot-before" name="shot" aria-describedby="caption-before" checked>
+              <label for="shot-before">Поле</label>
+              <figure>
+                <a href="/assets/vuetweak/ru-before.png" aria-label="Открыть снимок в полном размере">
+                  <img src="/assets/vuetweak/ru-before.png" width="1580" height="1170" alt="VueTweak · Counter · Поле" fetchpriority="high">
+                </a>
+                <figcaption id="caption-before">Выбрал Counter во втором iframe и закрепил setup.count. На странице сейчас 2.</figcaption>
+              </figure>
+              <input type="radio" id="shot-edit" name="shot" aria-describedby="caption-edit">
+              <label for="shot-edit">Правка</label>
+              <figure>
+                <a href="/assets/vuetweak/ru-edit.png" aria-label="Открыть снимок в полном размере">
+                  <img src="/assets/vuetweak/ru-edit.png" width="1580" height="1170" alt="VueTweak · Counter · Правка" loading="lazy">
+                </a>
+                <figcaption id="caption-edit">Ввёл 7 прямо в строке. До сохранения в закреплённом поле и на странице остаётся 2.</figcaption>
+              </figure>
+              <input type="radio" id="shot-saved" name="shot" aria-describedby="caption-saved">
+              <label for="shot-saved">Запись</label>
+              <figure>
+                <a href="/assets/vuetweak/ru-saved.png" aria-label="Открыть снимок в полном размере">
+                  <img src="/assets/vuetweak/ru-saved.png" width="1580" height="1170" alt="VueTweak · Counter · Запись" loading="lazy">
+                </a>
+                <figcaption id="caption-saved">Сохранил. Счётчик на странице и закреплённое поле показали 7 без перезагрузки.</figcaption>
+              </figure>
+              <input type="radio" id="shot-undo" name="shot" aria-describedby="caption-undo">
+              <label for="shot-undo">Отмена</label>
+              <figure>
+                <a href="/assets/vuetweak/ru-undo.png" aria-label="Открыть снимок в полном размере">
+                  <img src="/assets/vuetweak/ru-undo.png" width="1580" height="1170" alt="VueTweak · Counter · Отмена" loading="lazy">
+                </a>
+                <figcaption id="caption-undo">Отменил правку. Счётчик вернулся к 2, выбранный компонент и закреплённое поле остались на месте.</figcaption>
+              </figure>
           </div>
-        </header>
-        <dl class="case-facts">
-          <div><dt>Моя роль</dt><dd>Архитектура и разработка расширения</dd></div>
-          <div><dt>Технологии</dt><dd>Chrome MV3, WXT, Vue 3, Nuxt UI, Tailwind CSS, TypeScript 7, FSD Lite</dd></div>
-          <div><dt>Что проверено</dt><dd>Правка и отмена на стенде с Vue 2 и 3</dd></div>
-        </dl>
-        <figure class="case-cover">
-          <img src="/tools/vuetweak/cover.png" alt="" width="1600" height="800" style="aspect-ratio: auto" fetchpriority="high">
-          <figcaption>Иллюстрация к кейсу</figcaption>
-        </figure>
-        <div class="case-flow">
-          <h2>Как это работает</h2>
-          <ol>
-          <li>Выбрать iframe на странице</li>
-          <li>Найти нужное поле в компоненте</li>
-          <li>Изменить и вернуть значение</li>
-          </ol>
         </div>
-        <div class="case-narrative">
-          <section><h2>Задача</h2><p>Я отлаживал production-сборку приложения. Компонент работал внутри iframe, а привычные инструменты его не показывали. Хотелось выбрать фрейм прямо на странице и проверить, как интерфейс отреагирует на изменение одного поля.</p></section>
-          <section><h2>Мой вклад</h2><p>Сделал расширение, которое ищет компоненты в каждом доступном фрейме, если в сборке сохранились ссылки на экземпляры Vue. При наведении на компонент в боковой панели Chrome он подсвечивается на странице. Добавил поиск по ключу, пути и значению, закрепление полей и копирование их значений и путей. Выбранный экземпляр можно вручную передать в консоль DevTools.</p></section>
-          <section><h2>Результат</h2><p>В одном рабочем приложении расширение нашло 91 компонент. На стенде с production-сборками Vue 2 и Vue 3 во вложенных iframe счётчик на странице после правки изменился с 2 на 7, а после отмены вернулся к 2. Если приложение успело само изменить поле, VueTweak не перезапишет новое значение.</p></section>
+        <dl class="case-facts">
+          <div><dt>Моя работа</dt><dd>Интерфейс, фирменный знак и разработка</dd></div>
+          <div><dt>Стек</dt><dd>Manifest V3, WXT, Vue 3, Nuxt UI, TypeScript</dd></div>
+          <div><dt>На тестовой странице</dt><dd>4 компонента в двух вложенных iframe</dd></div>
+        </dl>
+        <section class="vt-section">
+          <div class="vt-copy">
+            <h2>Как найти Vue внутри iframe</h2>
+            <p>У каждого iframe свой документ и свой JavaScript. Я получаю список фреймов у Chrome и запускаю поиск отдельно в каждом, куда браузер дал доступ. Внутри одного может жить Vue 2, а ещё на уровень глубже уже Vue 3.</p>
+            <p>По ссылкам на работающие экземпляры Vue я собираю дерево компонентов. В Vue 2 читаю props и data, а в Vue 3 ещё и состояние из setup. Вычисляемые свойства доступны только для чтения. Это работает в DEV и PROD без пересборки. Если сборка убрала все такие ссылки, восстановить дерево не получится.</p>
+            <a class="text-link" href="https://github.com/kostia7alania/vuetweak/blob/main/docs/architecture.md">Как устроен поиск ↗</a>
+          </div>
+          <figure class="vt-tree">
+            <div class="vt-frame">
+              <div><span>iframe 1</span><strong>Vue 2.7.16</strong></div>
+              <code>AppTwo → DemoCard</code>
+              <div class="vt-frame">
+                <div><span>iframe 2</span><strong>Vue 3.5.47</strong></div>
+                <code>AppThree → Counter</code>
+                <code>setup.count <strong>2 → 7 → 2</strong></code>
+              </div>
+            </div>
+            <figcaption>Схема тестовой страницы. Обе версии Vue собраны для production. Вызовы API расширений Chrome на стенде имитируются.</figcaption>
+          </figure>
+        </section>
+        <section class="vt-section vt-work">
+          <div class="vt-copy">
+            <h2>Как не потерять нужное поле</h2>
+            <p>Слева я собрал дерево фреймов и компонентов. Наводишь на строку, и на странице подсвечивается нужный элемент. Справа можно переключить флаг одним кликом или отредактировать JSON прямо в строке.</p>
+            <p>Поле можно найти по имени, пути или значению и закрепить над списком. Когда снова открываешь окно на том же компоненте, расширение читает значение заново. В сессии Chrome хранятся путь и идентификаторы. Содержимое поля остаётся в приложении.</p>
+            <p>Для сложных случаев можно скопировать путь или передать выбранный компонент в консоль этого фрейма под именем <code>window.$vs0</code>.</p>
+          </div>
+          <figure>
+            <a class="vt-zoom" href="/tools/vuetweak/ru/inspector.png"><img src="/tools/vuetweak/ru/inspector.png" width="1580" height="1170" loading="lazy" alt="Панель DemoCard с закреплённым полем data.count и раскрытыми настройками"></a>
+            <figcaption>Vue 2. Пока я смотрю вложенные настройки, data.count остаётся перед глазами.</figcaption>
+          </figure>
+        </section>
+        <section class="vt-section">
+          <div class="vt-copy">
+            <h2>Когда отмена опаснее правки</h2>
+            <p>Допустим, я поменял 2 на 7. Пока я смотрел на страницу, приложение само обновило счётчик до 9. Если сейчас вернуть 2, я затру свежие данные.</p>
+            <p>Поэтому перед записью и отменой расширение сверяет documentId и метку документа, затем проверяет компонент и значение поля. Если оно уже изменилось, расширение оставляет его в покое. Отмена правки не отзывает запросы, которые успело отправить приложение.</p>
+            <a class="text-link" href="https://github.com/kostia7alania/vuetweak/blob/main/VALIDATION.md">Что проверено на стенде ↗</a>
+          </div>
+          <table class="vt-table">
+            <caption>Два сценария для <code>setup.count</code></caption>
+            <thead><tr><th scope="col">Действие</th><th scope="col">Обычная правка</th><th scope="col">Пришло обновление</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Было</th><td>2</td><td>2</td></tr>
+              <tr><th scope="row">Сохранил</th><td>7</td><td>7</td></tr>
+              <tr><th scope="row">Перед отменой</th><td>7</td><td>9</td></tr>
+              <tr><th scope="row">После отмены</th><td>2</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="vt-section vt-brand">
+          <div class="vt-copy">
+            <h2>Что помещается в 16 пикселей</h2>
+            <p>Tweak значит слегка подправить. В моём случае часто достаточно поменять одно поле. Зелёная V отсылает к Vue, а её правая сторона служит дорожкой для фиолетового ползунка.</p>
+            <p>На панели Chrome у иконки всего 16 пикселей. Для неё я убрал белую точку в центре регулятора и отдал знаку всю ширину. На больших размерах вернул точку и поля.</p>
+          </div>
+          <div class="vt-identity">
+            <div class="vt-icons">
+              <figure><img src="/assets/vuetweak/16.png" alt="" width="16" height="16"><figcaption>16 px</figcaption></figure>
+              <figure><img src="/assets/vuetweak/32.png" alt="" width="32" height="32"><figcaption>32 px</figcaption></figure>
+              <figure><img src="/assets/vuetweak/48.png" alt="" width="48" height="48"><figcaption>48 px</figcaption></figure>
+              <figure><img src="/assets/vuetweak/128.png" alt="" width="128" height="128"><figcaption>128 px</figcaption></figure>
+            </div>
+            <p lang="en">Inspect. Tweak. See it live.</p>
+            <span>Vue 2 и 3 в DEV и PROD. Даже во вложенных iframe.</span>
+          </div>
+        </section>
+        <div class="vt-end">
+          <div>
+            <h2>Попробуй на корзине</h2>
+            <p>Поменяй количество в демо и посмотри, как меняется сумма. Устанавливать расширение для этого не нужно.</p>
+          </div>
+          <a class="button button-primary" href="/tools/vuetweak/ru/">Открыть сайт VueTweak <span aria-hidden="true">→</span></a>
         </div>
       </article>
       <nav class="case-next" aria-label="Следующий кейс">

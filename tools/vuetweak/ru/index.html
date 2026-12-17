@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#0c1218">
   <style>html { background: #0c1218; color: #edf4f2 }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VueTweak | Отладка Vue 2 и 3 внутри iframe</title>
-  <meta name="description" content="Расширение Chrome для поиска и правки состояния Vue 2 и Vue 3 во вложенных iframe и совместимых production-сборках без пересборки.">
+  <title>VueTweak | Vue 2 и 3 в DEV и PROD, даже во вложенных iframe</title>
+  <meta name="description" content="Меняй состояние Vue 2 и 3 в DEV и PROD, даже во вложенных iframe. Расширение Chrome с поиском компонентов и отменой правок.">
   <link rel="canonical" href="https://kostia7alania.ru/tools/vuetweak/ru/">
   <link rel="alternate" hreflang="en" href="https://kostia7alania.ru/tools/vuetweak/">
   <link rel="alternate" hreflang="ru" href="https://kostia7alania.ru/tools/vuetweak/ru/">
   <link rel="alternate" hreflang="x-default" href="https://kostia7alania.ru/tools/vuetweak/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VueTweak | Отладка Vue 2 и 3 внутри iframe">
-  <meta property="og:description" content="Расширение Chrome для поиска и правки состояния Vue 2 и Vue 3 во вложенных iframe и совместимых production-сборках без пересборки.">
+  <meta property="og:title" content="VueTweak | Vue 2 и 3 в DEV и PROD, даже во вложенных iframe">
+  <meta property="og:description" content="Меняй состояние Vue 2 и 3 в DEV и PROD, даже во вложенных iframe. Расширение Chrome с поиском компонентов и отменой правок.">
   <meta property="og:url" content="https://kostia7alania.ru/tools/vuetweak/ru/">
   <meta property="og:image" content="https://kostia7alania.ru/tools/vuetweak/cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../landing.css?v=23e5e6a666ab">
+  <link rel="stylesheet" href="../landing.css?v=1f2b3c20ae00">
   <script defer src="../cart.js"></script>
 </head>
 <body>
@@ -35,9 +35,9 @@
   <main>
     <section class="hero wrap">
       <div class="intro">
-        <h1>Отладка Vue<br>внутри iframe</h1>
-        <p>VueTweak показывает компоненты Vue 2 и 3 во вложенных iframe. Меняй состояние прямо на странице.</p>
-        <p>В production пересборка не нужна, если сохранились ссылки на компоненты.</p>
+        <h1 lang="en">Inspect. Tweak.<br>See it live.</h1>
+        <p class="support">Vue 2 и 3 в DEV и PROD.<br>Даже во вложенных iframe.</p>
+        <p>Найди компонент, измени значение и проверь результат на странице. Отмени правку одним кликом.</p>
         <div class="actions">
           <a class="download" href="https://github.com/kostia7alania/vuetweak/releases/latest/download/VueTweak-Chrome.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать для Chrome</a>
           <a class="quiet" href="#install">Как установить</a>
@@ -83,13 +83,13 @@
             <dt>Выбери фрейм на странице</dt>
             <dd>В боковой панели нажми Выбрать фрейм и кликни внутри него. Наведи курсор на компонент в дереве, и расширение подсветит его на странице.</dd>
             <dt>Закрепи поле</dt>
-            <dd>Ищи по ключу, пути или значению. Закрепи поле сверху и скопируй его путь или значение. Если нужно больше деталей, передай компонент в Console этого фрейма через <code>window.$vs0</code>.</dd>
+            <dd>Ищи по ключу, пути или значению. Закрепи поле и закрой окно. Когда снова откроешь тот же компонент, увидишь текущее значение. Можно скопировать его или путь, а сам компонент передать в консоль фрейма через <code>window.$vs0</code>.</dd>
             <dt>Проверь правку</dt>
             <dd>Измени props, data или setup и проверь результат. Можно вернуть прежнее значение, пока приложение само не изменило его.</dd>
           </dl>
         </div>
         <figure>
-          <a class="screenshot" href="../inspector.png" aria-label="Открыть снимок панели в полном размере"><img loading="lazy" src="../inspector.png" width="1580" height="1170" alt="Окно VueTweak с двумя iframe и закреплённым полем data.count"></a>
+          <a class="screenshot" href="./inspector.png" aria-label="Открыть снимок панели в полном размере"><img loading="lazy" src="./inspector.png" width="1580" height="1170" alt="Окно VueTweak с двумя iframe и закреплённым полем data.count"></a>
           <figcaption>Панель VueTweak на тестовой странице с Vue 2 и Vue 3.</figcaption>
         </figure>
       </div>
@@ -106,18 +106,18 @@
           <li>Нажми <strong>Загрузить распакованное расширение</strong> и выбери папку с <code>manifest.json</code>.</li>
         </ol>
         <details>
-          <summary>Что делать, если iframe не виден?</summary>
-          <p>Включи Показать все фреймы, раскрой строку фрейма и проверь доступ. Для другого сайта Chrome может запросить разрешение. Если сборка не оставила ссылок на экземпляры Vue, найти компоненты не получится.</p>
+          <summary>Как открыть iframe с другого сайта?</summary>
+          <p>Включи Показать все фреймы. Раскрой строку с нужным адресом и нажми Разрешить. Подтверди доступ в Chrome и обнови список компонентов.</p>
         </details>
         <details>
           <summary>Что происходит с данными?</summary>
-          <p>VueTweak работает в браузере без телеметрии. Правка может запустить запросы приложения. Отмена вернёт значение поля, но не отзовёт запрос. Переданная в Console ссылка доступна странице, пока ты её не освободишь или не перезагрузишь страницу.</p>
+          <p>VueTweak работает в браузере без телеметрии. До перезапуска Chrome или перезагрузки расширения хранятся пути закреплённых полей и идентификаторы компонентов, без значений. Правка может запустить запросы приложения. Отмена вернёт значение поля, но не отзовёт запрос. Переданная в Console ссылка доступна странице, пока ты её не освободишь или не перезагрузишь страницу.</p>
         </details>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a href="https://kostia7alania.ru/cases/vuetweak/">Костя Базров</a>
+    <a href="https://kostia7alania.ru/cases/vuetweak/">Как я сделал VueTweak</a>
     <a href="https://github.com/kostia7alania/vuetweak/releases">Версии</a>
     <a href="https://github.com/kostia7alania/vuetweak/issues">Сообщить об ошибке</a>
   </footer>

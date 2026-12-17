@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#0c1218">
   <style>html { background: #0c1218; color: #edf4f2 }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VueTweak | Inspect Vue 2 and Vue 3 inside iframes</title>
-  <meta name="description" content="Inspect and edit Vue 2 and Vue 3 components inside nested iframes in Chrome, even in compatible production builds. No rebuild needed.">
+  <title>VueTweak | Debug Vue 2 and 3 in dev and production inside nested iframes</title>
+  <meta name="description" content="Inspect and edit Vue 2 and 3 in dev and production, even in nested iframes. Undo state changes without reloading the page.">
   <link rel="canonical" href="https://kostia7alania.ru/tools/vuetweak/">
   <link rel="alternate" hreflang="en" href="https://kostia7alania.ru/tools/vuetweak/">
   <link rel="alternate" hreflang="ru" href="https://kostia7alania.ru/tools/vuetweak/ru/">
   <link rel="alternate" hreflang="x-default" href="https://kostia7alania.ru/tools/vuetweak/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VueTweak | Inspect Vue 2 and Vue 3 inside iframes">
-  <meta property="og:description" content="Inspect and edit Vue 2 and Vue 3 components inside nested iframes in Chrome, even in compatible production builds. No rebuild needed.">
+  <meta property="og:title" content="VueTweak | Debug Vue 2 and 3 in dev and production inside nested iframes">
+  <meta property="og:description" content="Inspect and edit Vue 2 and 3 in dev and production, even in nested iframes. Undo state changes without reloading the page.">
   <meta property="og:url" content="https://kostia7alania.ru/tools/vuetweak/">
   <meta property="og:image" content="https://kostia7alania.ru/tools/vuetweak/cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./landing.css?v=23e5e6a666ab">
+  <link rel="stylesheet" href="./landing.css?v=1f2b3c20ae00">
   <script defer src="./cart.js"></script>
 </head>
 <body>
@@ -35,9 +35,9 @@
   <main>
     <section class="hero wrap">
       <div class="intro">
-        <h1>Debug Vue<br>inside iframes</h1>
-        <p>Inspect Vue 2 and Vue 3 components across nested iframes. Edit live state without reloading the page.</p>
-        <p>No rebuild needed in production if the app retains references to component instances.</p>
+        <h1 lang="en">Inspect. Tweak.<br>See it live.</h1>
+        <p class="support">Vue 2 &amp; 3 in DEV and PROD.<br>Even in nested iframes.</p>
+        <p>Pick a component, edit its state and see the result on the page. Undo the change in one click.</p>
         <div class="actions">
           <a class="download" href="https://github.com/kostia7alania/vuetweak/releases/latest/download/VueTweak-Chrome.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Chrome</a>
           <a class="quiet" href="#install">Install guide</a>
@@ -83,7 +83,7 @@
             <dt>Pick a frame on the page</dt>
             <dd>Choose Pick frame in the side panel and click inside the iframe. Hover over a component in the tree to highlight it on the page.</dd>
             <dt>Keep a field in view</dt>
-            <dd>Filter by key, path or value. Pin a field at the top and copy its path or value. You can also access the instance in the frame’s Console as <code>window.$vs0</code>.</dd>
+            <dd>Search by key, path or value. Pin a field and reopen the popup on the same component to see its current value. Copy its path or value, or access the instance in the frame’s Console as <code>window.$vs0</code>.</dd>
             <dt>Try a change</dt>
             <dd>Edit props, data or setup and see what the app accepted. Undo restores the previous value if the app hasn’t changed it since.</dd>
           </dl>
@@ -106,18 +106,18 @@
           <li>Click <strong>Load unpacked</strong> and choose the folder containing <code>manifest.json</code>.</li>
         </ol>
         <details>
-          <summary>What if an iframe is missing?</summary>
-          <p>Enable Show all frames, expand the frame and check its access. Chrome may ask for permission for another site. Components cannot be discovered if the build removed the required Vue instance references.</p>
+          <summary>How do I inspect an iframe from another site?</summary>
+          <p>Turn on Show all frames. Expand the row for the site you need and choose Allow. Confirm access in Chrome and refresh the component list.</p>
         </details>
         <details>
           <summary>Where does the data go?</summary>
-          <p>VueTweak runs in the browser without telemetry. An edit can trigger application requests. Undo restores the field but can’t retract a request. If you expose a component to the Console, the page can access it until you release it or reload.</p>
+          <p>VueTweak runs in the browser without telemetry. Chrome keeps pinned paths and component identifiers until you restart Chrome or reload the extension. It doesn’t store the field values. An edit can trigger application requests. Undo restores the field but can’t retract a request. If you expose a component to the Console, the page can access it until you release it or reload.</p>
         </details>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a href="https://kostia7alania.ru/en/cases/vuetweak/">Kostia Bazrov</a>
+    <a href="https://kostia7alania.ru/en/cases/vuetweak/">How I built VueTweak</a>
     <a href="https://github.com/kostia7alania/vuetweak/releases">Releases</a>
     <a href="https://github.com/kostia7alania/vuetweak/issues">Report a bug</a>
   </footer>

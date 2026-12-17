@@ -11,8 +11,8 @@ def render_vuetweak_case(case, lang):
     landing = case["landing"][lang]
     shots = [
         ("before", t("Поле", "Inspect"),
-         t("Выбрал Counter во втором iframe и закрепил setup.count. На странице сейчас 2.",
-           "I selected Counter in the second iframe and pinned setup.count. The page shows 2.")),
+         t("Я выбрал Counter внутри второго iframe. Справа у него поле setup.count со значением 2. Нажми Правка, чтобы увидеть редактор.",
+           "I selected Counter in the second iframe. Its setup.count field on the right reads 2. Choose Edit to see the inline editor.")),
         ("edit", t("Правка", "Edit"),
          t("Ввёл 7 прямо в строке. До сохранения в закреплённом поле и на странице остаётся 2.",
            "I typed 7 in the row. The pinned field and the page still show 2 until I save.")),
@@ -46,20 +46,21 @@ def render_vuetweak_case(case, lang):
             <p class="case-category">{t(*case["category"])} · Vue 2 &amp; 3</p>
             <h1><img src="/tools/vuetweak/mark.svg" alt="" width="96" height="96">VueTweak</h1>
             <p class="case-summary">{t("На портале работало приложение на Vue. Инспектор InstaVue показывал", "I had a Vue app open on a production portal. The InstaVue inspector said")} <samp>No Vue apps detected</samp>.</p>
-            <p>{t("Мне нужно было поменять одно поле в проде, внутри iframe. Я написал расширение для Chrome. На том же портале оно нашло 91 компонент.", "The app was inside an iframe. I wrote a Chrome extension to try a state change without rebuilding the app. It found 91 components on that same portal.")}</p>
+            <p>{t("Мне нужно было проверить, как изменится интерфейс, если поменять одно поле внутри iframe. Пересобирать приложение в проде ради этого не хотелось. Я написал расширение для Chrome. На этом портале оно нашло 91 компонент.", "I needed to see how the UI would react if I changed one field inside an iframe, without rebuilding the production app. I wrote a Chrome extension. It found 91 components on that same portal.")}</p>
             <div class="hero-actions">
               <a class="button button-primary" href="{landing}">{t('Сайт VueTweak и демо', 'Website and live demo')} <span aria-hidden="true">→</span></a>
               <a class="button button-secondary" href="{REPO}">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </header>
           <div class="vt-tour" role="group" aria-label="{t('Снимки инспектора по шагам', 'Step-by-step inspector screenshots')}">
+            <p class="vt-label">{t('Тестовая страница. Как я поменял счётчик с 2 на 7', 'Test page walkthrough. Changing a counter from 2 to 7')}</p>
 {screens}
           </div>
         </div>
         <dl class="case-facts">
           <div><dt>{t('Моя работа', 'My work')}</dt><dd>{t(*case["role"])}</dd></div>
           <div><dt>{t('Стек', 'Stack')}</dt><dd>{escape(case["stack"])}</dd></div>
-          <div><dt>{t('На тестовой странице', 'On the test page')}</dt><dd>{t('4 компонента в двух вложенных iframe', '4 components across two nested iframes')}</dd></div>
+          <div><dt>{t('Что проверил', 'What I tested')}</dt><dd>{t('Правка и отмена в production без перезагрузки страницы', 'Editing and undoing changes in production without a page reload')}</dd></div>
         </dl>
         <section class="vt-section">
           <div class="vt-copy">
@@ -78,7 +79,7 @@ def render_vuetweak_case(case, lang):
                 <code>setup.count <strong>2 → 7 → 2</strong></code>
               </div>
             </div>
-            <figcaption>{t('Схема тестовой страницы. Обе версии Vue собраны для production. Вызовы API расширений Chrome на стенде имитируются.', 'Test page structure. Both Vue apps run production builds. The fixture simulates Chrome extension APIs.')}</figcaption>
+            <figcaption>{t('На скриншотах выше тестовая страница. Сама страница без Vue, внутри неё два вложенных iframe. В каждом по два компонента. Поэтому в панели 4 компонента и 2 из 3 фреймов с Vue. На стенде обе сборки production, вызовы API Chrome имитируются.', 'The screenshots show a test page with no Vue in the outer document. Two nested iframes each contain two components. That makes four components across two of the three frames. Both apps run production builds. The fixture simulates Chrome extension APIs.')}</figcaption>
           </figure>
         </section>
         <section class="vt-section vt-work">

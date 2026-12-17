@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("ru", "en")
 ASSETS = {
     file: f"/{file}?v={sha256((ROOT / file).read_bytes()).hexdigest()[:12]}"
-    for file in ("style.css", "site.js", "ayugram-sync/preview.css", "ayugram-sync/preview.js")
+    for file in ("style.css", "site.js", "tools/vuetweak/landing.css", "ayugram-sync/preview.css", "ayugram-sync/preview.js")
 }
 THEME_BOOTSTRAP = (ROOT / "theme.js").read_text(encoding="utf-8").rstrip()
 
@@ -35,10 +35,12 @@ def case_url(slug, lang):
     return f"{home_url(lang)}cases/{slug}/"
 
 
-def layout(lang, routes, title, description, body, *, home=False, image="assets/portfolio-social.jpg", extra_head=""):
+def layout(lang, routes, title, description, body, *, home=False, image="assets/portfolio-social.jpg", extra_head="", dark_default=False):
     def t(ru, en):
         return localized((ru, en), lang)
 
+    theme = ' data-theme="dark"' if dark_default else ""
+    scheme = 'dark' if dark_default else 'dark light'
     base = home_url(lang)
     other = "en" if lang == "ru" else "ru"
     person = t("Костя Базров", "Kostia Bazrov")
@@ -70,11 +72,11 @@ def layout(lang, routes, title, description, body, *, home=False, image="assets/
             schema = f'\n    <script type="application/ld+json">{json.dumps(person_data, ensure_ascii=False)}</script>'
 
     return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}"{theme}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark light">
+    <meta name="color-scheme" content="{scheme}">
     <title>{title}</title>
     <meta name="description" content="{description}">
     {metadata}
@@ -358,6 +360,7 @@ def render_case(case, next_case, lang):
         f"{title} | {t('Костя Базров', 'Kostia Bazrov')}",
         summary,
         body,
+        dark_default=case.get("dark_default", False),
         image=case["cover"][0] if "cover" in case else f"assets/{case['image']}-social.jpg",
     )
 
@@ -477,6 +480,8 @@ def render_case_redirect(case, lang):
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <style>html {{ background: #151922; color: #f7f4ed }}</style>
     <title>{title}</title>
     <link rel="canonical" href="{DOMAIN}{url}">
     <meta http-equiv="refresh" content="0; url={url}">
@@ -502,7 +507,9 @@ def render_files():
             urls.append(url)
             if "landing" in case:
                 landing = case["landing"][lang]
-                pages[landing.lstrip("/") + "index.html"] = render_vuetweak(lang)
+                pages[landing.lstrip("/") + "index.html"] = render_vuetweak(
+                    lang, ASSETS["tools/vuetweak/landing.css"].rsplit("/", 1)[-1]
+                )
                 urls.append(landing)
             if "previous_slug" in case:
                 previous = case_url(case["previous_slug"], lang)

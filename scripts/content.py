@@ -111,6 +111,7 @@ CASES = [
     {
         "slug": "vuetweak",
         "previous_slug": "vuesift",
+        "dark_default": True,
         "image": "vuetweak",
         "cover": ("tools/vuetweak/cover.png", 1600, 800),
         "name": "VueTweak",

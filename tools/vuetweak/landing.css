@@ -1,21 +1,25 @@
 :root {
-  --night: #101820;
-  --muted: #536373;
-  --line: #d5dedf;
+  color-scheme: dark;
+  --bg: #0c1218;
+  --panel: #101820;
+  --ink: #edf4f2;
+  --text: #c0ced6;
+  --muted: #9bafbd;
+  --line: #2a3945;
   --mint: #62e4b7;
-  --iris: #a49aff;
+  --iris: #b8afff;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  color: var(--night);
-  background: #f7f9f8;
+  color: var(--ink);
+  background: var(--bg);
   font: 17px/1.55 "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box }
 body, figure, h1, h2, p, dl, dd, ol { margin: 0 }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px }
-a:hover { color: #03614b }
+a:hover { color: var(--mint) }
 button, summary { cursor: pointer }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #8873ed; outline-offset: 3px }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--iris); outline-offset: 3px }
 button { border: 0; background: none; color: inherit; font: inherit }
 button:disabled { opacity: .45; cursor: default }
 img { display: block; height: auto; max-width: 100% }
@@ -35,34 +39,32 @@ h1, h2 { text-wrap: balance; letter-spacing: -.038em; font-weight: 650; line-hei
 h1 { font-size: clamp(48px, 5.35vw, 76px); margin-bottom: 28px }
 :lang(ru) h1 { font-size: clamp(42px, 5.05vw, 70px) }
 h2 { font-size: clamp(34px, 3.4vw, 48px); margin-bottom: 24px }
-p, dd { color: #435363; text-wrap: pretty }
+p, dd { color: var(--text); text-wrap: pretty }
 .intro p { max-width: 48ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; margin-bottom: 12px }
 .actions { flex-wrap: wrap; gap: 18px 24px; margin: 32px 0 10px }
-.download { justify-content: center; gap: 11px; background: var(--night); color: white; padding: 14px 22px; border-radius: 9px; font-size: 16px; width: fit-content; text-decoration: none; font-weight: 600 }
-.download:hover { background: #203541; color: var(--mint) }
+.download { justify-content: center; gap: 11px; background: var(--mint); color: var(--bg); padding: 14px 22px; border-radius: 9px; font-size: 16px; width: fit-content; text-decoration: none; font-weight: 600 }
+.download:hover { background: #8ceccc; color: var(--bg) }
 .download svg, #undo svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9 }
-.download svg { color: var(--mint) }
 .quiet { font-size: 15px; font-weight: 500 }
 small, figcaption { font-size: 14px; color: var(--muted) }
-.lab { position: relative; isolation: isolate; padding: 32px 14px 0 0 }
-.lab::before { content: ""; position: absolute; inset: -8% -4% 5% -4%; background: radial-gradient(#b4c3c8 1px, transparent 1.2px) 0 0 / 15px 15px; z-index: -1; mask-image: radial-gradient(ellipse, #000 58%, transparent 78%) }
-.sample, .editor { border-radius: 15px; box-shadow: 0 22px 40px -24px #20374750; overflow: hidden }
-.sample { margin-right: 8%; background: #fff; border: 1px solid #c5cdce }
+.lab { padding: 32px 14px 0 0 }
+.sample, .editor { border-radius: 13px; box-shadow: 0 18px 36px -20px #000b; overflow: hidden }
+.sample { margin-right: 8%; background: var(--panel); border: 1px solid #36434f }
 .bar, .frame, .product, .row, .stepper, #undo { display: flex; align-items: center }
 .bar { gap: 12px; padding: 0 20px; height: 53px }
-.sample .bar { line-height: 1; background: #ebecf6; color: #3e4364; border-bottom: 1px solid #d6d8e9; font: 14px var(--mono) }
-.dots { width: 8px; height: 8px; border-radius: 50%; background: #837ca8; box-shadow: 14px 0 #a8a3ca,28px 0 #c4c0dc; margin-right: 36px }
+.sample .bar { line-height: 1; background: #1a202c; color: #c8cae8; border-bottom: 1px solid var(--line); font: 14px var(--mono) }
+.dots { width: 8px; height: 8px; border-radius: 50%; background: #8079b0; box-shadow: 14px 0 #635e88,28px 0 #4d4c67; margin-right: 36px }
 .bar b, .frame b { margin-left: auto; font: 600 14px "Helvetica Neue",Arial,sans-serif }
-.cart { margin: 23px 24px 55px; border: 1.5px solid #38b58d; border-radius: 7px; background: #f1fbf6 }
-.frame { font: 13px var(--mono); color: #05684f; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #cbe7dd }
-.frame span:first-child { padding-right: 12px; border-right: 1px solid #a8ccbe }
+.cart { margin: 23px 24px 55px; border: 1px solid #35846e; border-radius: 7px; background: #102623 }
+.frame { font: 13px var(--mono); color: var(--mint); gap: 12px; padding: 11px 16px; border-bottom: 1px solid #275146 }
+.frame span:first-child { padding-right: 12px; border-right: 1px solid #32705d }
 .product { padding: 13px 23px 17px 14px; gap: 4% }
-.product img { width: 27%; filter: drop-shadow(0 7px 4px #104b3e24) }
+.product img { width: 27%; filter: drop-shadow(0 7px 4px #030d0cab) }
 .product strong { font-size: 18px; letter-spacing: -.025em }
 .product span { display: block; color: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums }
 #total { margin-left:auto; font-weight: 650; font-size: clamp(24px,2.7vw,36px); letter-spacing: -.04em }
-.editor { position: relative; margin: -30px 0 0 9%; background: var(--night); color: #f5f7f2; box-shadow: 0 19px 34px -20px #05152470 }
-.editor .bar { background: #19242f; gap: 6px; font-size: 15px; padding: 0 16px 0 12px }
+.editor { position: relative; margin: -30px 0 0 9%; background: #14212b; border: 1px solid #465866 }
+.editor .bar { background: #1c2b38; border-bottom: 1px solid #324452; gap: 6px; font-size: 15px; padding: 0 16px 0 12px }
 .path { color: #bcc7d5; font: 14px var(--mono) }
 #undo { gap: 6px; margin-left: auto; font-size: 14px; padding: 8px 5px }
 #undo:enabled:hover { color: var(--mint) }
@@ -71,25 +73,25 @@ small, figcaption { font-size: 14px; color: var(--muted) }
 .row code { color: #b5c1d2; font-size: 16px }
 .row b { color: var(--mint); font-weight: 500 }
 .stepper { font: 600 17px var(--mono) }
-.stepper button { width: 42px; height: 42px; line-height: 1; background: #2c3a47; border-radius: 8px; font-size: 21px }
-.stepper #add { background: var(--mint); color: var(--night) }
+.stepper button { width: 42px; height: 42px; line-height: 1; background: #354655; border-radius: 8px; font-size: 21px }
+.stepper #add { background: var(--mint); color: var(--bg) }
 .stepper button:enabled:hover { box-shadow: 0 0 0 2px var(--iris) }
 .stepper button:active { transform: scale(.96) }
 .stepper output { min-width: 48px; text-align: center }
 figcaption { margin-top: 17px; text-align: center; line-height: 1.45 }
 .lab figcaption { margin-top: 26px; text-wrap: balance }
-#inspector { background: #e9efef }
+#inspector { background: var(--panel); border-block: 1px solid var(--line) }
 .detail, .setup { padding-block: clamp(56px, 6.5vw, 98px) }
 .detail { grid-template-columns: .85fr 1.15fr }
 .description { font-size: 16px }
 dt { font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.02em; margin: 23px 0 4px }
 .screenshot { display: block; cursor: zoom-in }
-.screenshot img { width: 100%; border-radius: 12px; box-shadow: 0 14px 32px -20px #14202970 }
+.screenshot img { width: 100%; border-radius: 12px; border: 1px solid #354655; box-shadow: 0 16px 28px -18px #0009 }
 .setup { align-items: start; grid-template-columns: 2fr 3fr }
 .setup h2 { font-size: clamp(32px, 3vw, 42px) }
 ol { padding-left: 1.3em; margin-bottom: 30px }
 li { padding-left: 9px; margin-bottom: 14px }
-li::marker { color: #03785a; font-weight: 600 }
+li::marker { color: var(--mint); font-weight: 600 }
 details { padding: 16px 0; border-top: 1px solid var(--line) }
 summary { font-weight: 600; letter-spacing: -.015em }
 details p { margin-top: 10px; font-size: 16px }

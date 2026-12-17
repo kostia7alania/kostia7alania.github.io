@@ -4,7 +4,7 @@ Personal portfolio in Russian and English. Source repository:
 https://github.com/kostia7alania/kostia7alania.github.io
 
 Plain HTML, CSS and JavaScript. The Russian and English editions have separate
-URLs with three editorial case studies and a filterable project index. Case
+URLs with four editorial case studies and a filterable project index. Case
 covers are generated illustrations. The theme follows the device by default
 and supports a local override. No third-party fonts, analytics or runtime
 dependencies.

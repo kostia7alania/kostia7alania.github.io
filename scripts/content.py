@@ -108,6 +108,39 @@ CASES = [
             (f"{GITHUB}/apple-vegan-cafe", ("Исходники", "Source code")),
         ],
     },
+    {
+        "slug": "vuesift",
+        "image": "vuesift",
+        "name": "VueSift",
+        "category": ("Инструмент разработчика", "Developer tool"),
+        "summary": (
+            "Инспектор компонентов Vue 2 и Vue 3 во вложенных фреймах: состояние, ручные JSON-правки и отмена.",
+            "A Vue 2 and Vue 3 component inspector across nested frames, with state inspection, manual JSON edits and undo.",
+        ),
+        "role": ("Архитектура и разработка расширения", "Extension architecture and engineering"),
+        "stack": "Chrome MV3, JavaScript, Vue runtime",
+        "state": ("Прототип, проверка на стенде Vue 2/3", "Prototype, Vue 2/3 fixture validation"),
+        "steps": [
+            ("Найти фрейм и компонент", "Find a frame and component"),
+            ("Посмотреть состояние", "Inspect the state"),
+            ("Изменить и вернуть значение", "Edit and restore a value"),
+        ],
+        "sections": [
+            (
+                "Vue-приложение внутри iframe может остаться вне поля зрения инспектора страницы. При смене экрана меняется фрейм, поэтому ручной поиск по его имени быстро становится неудобным.",
+                "A Vue app inside an iframe can be missed by a page inspector. The frame can change between screens, making manual lookup by frame name inconvenient.",
+            ),
+            (
+                "Спроектировал расширение Chrome MV3 с отдельным обнаружением Vue runtime в каждом доступном документе. Собрал интерфейс на JavaScript с английской и русской локализацией. JSON-правки и отмена проверяют текущий документ и прежнее значение, а интерфейс показывает фактический результат записи.",
+                "I designed a Chrome MV3 extension that discovers Vue runtime instances in each permitted document. I built a JavaScript interface with English and Russian localization. JSON edits and undo check the document identity and previous value, and the interface shows the actual write result.",
+            ),
+            (
+                "На отдельном стенде проверены вложенные фреймы, чтение компонентов Vue 2/3, изменение props и setup state, а также отмена правки. Прототип ещё не опубликован в Chrome Web Store; сквозная проверка установленного расширения и доступа к разным origin остаётся следующим шагом.",
+                "A separate fixture validated nested frames, Vue 2/3 component inspection, props and setup-state edits, and undo. The prototype is not yet published in the Chrome Web Store; installed-extension and cross-origin permission checks remain the next step.",
+            ),
+        ],
+        "links": [],
+    },
 ]
 
 CATEGORIES = {
@@ -119,6 +152,7 @@ CATEGORIES = {
 
 # Name, category, destination, stack, short description. Case slugs and site paths resolve per language.
 PROJECTS = [
+    ("VueSift", "tool", "vuesift", "Chrome MV3 / JavaScript", CASES[3]["summary"]),
     (CASES[0]["name"], "work", "warehouse-interfaces", "Vue / TypeScript", CASES[0]["summary"]),
     ("Letocosmetics", "work", "letocosmetics", "Astro / Payload", CASES[1]["summary"]),
     (("Логистическая ERP", "Logistics ERP"), "work", None, "Vue / Vite / TypeScript",

@@ -71,7 +71,7 @@
         </header>
         <dl class="case-facts">
           <div><dt>My role</dt><dd>Extension architecture and engineering</dd></div>
-          <div><dt>Technology</dt><dd>Chrome MV3, JavaScript, Vue runtime</dd></div>
+          <div><dt>Technology</dt><dd>Chrome MV3, WXT, Vue 3, Nuxt UI, Tailwind CSS, TypeScript 7, FSD Lite</dd></div>
           <div><dt>Evidence</dt><dd>Prototype, Vue 2/3 fixture validation</dd></div>
         </dl>
         <figure class="case-cover">
@@ -88,8 +88,11 @@
         </div>
         <div class="case-narrative">
           <section><h2>The problem</h2><p>A Vue app inside an iframe can be missed by a page inspector. The frame can change between screens, making manual lookup by frame name inconvenient.</p></section>
-          <section><h2>My contribution</h2><p>I designed a Chrome MV3 extension that discovers Vue runtime instances in each permitted document. I built a JavaScript interface with English and Russian localization. JSON edits and undo check the document identity and previous value, and the interface shows the actual write result.</p></section>
-          <section><h2>The outcome</h2><p>A separate fixture validated nested frames, Vue 2/3 component inspection, props and setup-state edits, and undo. The prototype is not yet published in the Chrome Web Store; installed-extension and cross-origin permission checks remain the next step.</p></section>
+          <section><h2>My contribution</h2><p>I designed a Chrome MV3 extension that discovers Vue runtime instances in each permitted document. The WXT and Vue 3 interface uses Nuxt UI and Tailwind CSS, with native TypeScript 7 and @vue/content-mapper for type checking. Its FSD Lite structure separates API, state model and UI, with English and Russian localization. JSON edits and undo check the document identity and previous value, and the interface shows the actual write result.</p></section>
+          <section><h2>The outcome</h2><p>A separate engine fixture validated nested frames, Vue 2/3 component inspection, props and setup-state edits, and undo. The source is public on GitHub. The prototype is not yet published in the Chrome Web Store; installed-extension checks with the new interface and cross-origin permission checks remain the next step.</p></section>
+          <div class="case-links">
+            <a class="button button-secondary" href="https://github.com/kostia7alania/vuesift">Source code <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
       <nav class="case-next" aria-label="Next case study">

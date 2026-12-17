@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>VueSift | Kostia Bazrov</title>
+    <meta name="description" content="A Vue 2 and Vue 3 component inspector across nested frames, with state inspection, manual JSON edits and undo.">
+    <link rel="canonical" href="https://kostia7alania.ru/en/cases/vuesift/">
+    <link rel="alternate" hreflang="ru" href="https://kostia7alania.ru/cases/vuesift/">
+    <link rel="alternate" hreflang="en" href="https://kostia7alania.ru/en/cases/vuesift/">
+    <link rel="alternate" hreflang="x-default" href="https://kostia7alania.ru/cases/vuesift/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="VueSift | Kostia Bazrov">
+    <meta property="og:description" content="A Vue 2 and Vue 3 component inspector across nested frames, with state inspection, manual JSON edits and undo.">
+    <meta property="og:url" content="https://kostia7alania.ru/en/cases/vuesift/">
+    <meta property="og:image" content="https://kostia7alania.ru/assets/vuesift-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script>
+(() => {
+  try {
+    const preference = localStorage.getItem("kostia-theme");
+    if (preference === "light" || preference === "dark") {
+      document.documentElement.dataset.theme = preference;
+      document.querySelector('meta[name="color-scheme"]').content = preference;
+    }
+  } catch {
+    // The system theme also works when local storage is unavailable.
+  }
+})();
+    </script>
+    <link rel="stylesheet" href="/style.css?v=53b050a28227">
+    <script src="/site.js?v=81f14a4cb30b" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/en/">
+          <span class="brand-mark" aria-hidden="true">kb.</span>
+          <span>Kostia Bazrov</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/en/#work">Case studies</a>
+          <a href="/en/#projects">Projects</a>
+          <a href="/en/#about">About</a>
+          <a href="/en/field-notes/">Field notes</a>
+        </nav>
+        <div class="header-controls">
+          <a class="language-link" href="/cases/vuesift/" lang="ru" hreflang="ru" aria-label="RU (Читать на русском)">RU</a>
+          <label class="theme-control" data-theme-control hidden>
+            <span aria-hidden="true">◐</span>
+            <select data-theme-select aria-label="Color theme">
+              <option value="system">Auto</option>
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="wrap case-main">
+      <article class="case-story case-story--vuesift">
+        <a class="text-link case-back" href="/en/#work"><span aria-hidden="true">←</span> All case studies</a>
+        <header class="case-intro">
+          <p class="case-category">Developer tool</p>
+          <h1>VueSift</h1>
+          <p class="case-summary">A Vue 2 and Vue 3 component inspector across nested frames, with state inspection, manual JSON edits and undo.</p>
+        </header>
+        <dl class="case-facts">
+          <div><dt>My role</dt><dd>Extension architecture and engineering</dd></div>
+          <div><dt>Technology</dt><dd>Chrome MV3, JavaScript, Vue runtime</dd></div>
+          <div><dt>Evidence</dt><dd>Prototype, Vue 2/3 fixture validation</dd></div>
+        </dl>
+        <figure class="case-cover">
+          <img src="/assets/vuesift.webp" alt="" width="1240" height="827" fetchpriority="high">
+          <figcaption>Case study illustration</figcaption>
+        </figure>
+        <div class="case-flow">
+          <h2>How it works</h2>
+          <ol>
+          <li>Find a frame and component</li>
+          <li>Inspect the state</li>
+          <li>Edit and restore a value</li>
+          </ol>
+        </div>
+        <div class="case-narrative">
+          <section><h2>The problem</h2><p>A Vue app inside an iframe can be missed by a page inspector. The frame can change between screens, making manual lookup by frame name inconvenient.</p></section>
+          <section><h2>My contribution</h2><p>I designed a Chrome MV3 extension that discovers Vue runtime instances in each permitted document. I built a JavaScript interface with English and Russian localization. JSON edits and undo check the document identity and previous value, and the interface shows the actual write result.</p></section>
+          <section><h2>The outcome</h2><p>A separate fixture validated nested frames, Vue 2/3 component inspection, props and setup-state edits, and undo. The prototype is not yet published in the Chrome Web Store; installed-extension and cross-origin permission checks remain the next step.</p></section>
+        </div>
+      </article>
+      <nav class="case-next" aria-label="Next case study">
+        <a href="/en/cases/warehouse-interfaces/">
+          <span>Next case study</span>
+          <strong>Warehouse interfaces</strong>
+          <span class="next-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </main>
+    <footer id="contact" class="site-footer">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2>Let’s talk about your project</h2>
+            <p>Frontend development, website modernization and automation.</p>
+          </div>
+          <a class="button button-primary" href="https://t.me/Kostatuktuk">Message on Telegram <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-bottom">
+          <span>© Kostia Bazrov</span>
+          <nav aria-label="Profiles and navigation">
+            <a href="https://github.com/kostia7alania">GitHub</a>
+            <a href="https://www.linkedin.com/in/kostia7alania/">LinkedIn</a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -11,6 +11,7 @@ import sys
 sys.dont_write_bytecode = True
 from content import CASES, CATEGORIES, DOMAIN, GITHUB, LINKEDIN, PROJECTS, TELEGRAM
 from field_notes import render_field_notes
+from vuetweak import render_vuetweak
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,13 +137,24 @@ def layout(lang, routes, title, description, body, *, home=False, image="assets/
 '''
 
 
+def case_image(case, *, preview=False):
+    priority = 'loading="lazy" decoding="async"' if preview else 'fetchpriority="high"'
+    if "cover" in case:
+        # Keep the entire product banner visible, including the text near its edges.
+        path, width, height = case["cover"]
+        return f'<img src="/{path}" alt="" width="{width}" height="{height}" style="aspect-ratio: auto" {priority}>'
+    image = case["image"]
+    if preview:
+        return f'<img src="/assets/{image}-small.webp" srcset="/assets/{image}-small.webp 720w, /assets/{image}.webp 1240w" sizes="auto, (max-width: 760px) calc(100vw - 40px), 52vw" alt="" width="1240" height="827" {priority}>'
+    return f'<img src="/assets/{image}.webp" alt="" width="1240" height="827" {priority}>'
+
+
 def case_card(case, lang):
     name = localized(case["name"], lang)
     label = localized(("Смотреть кейс", "Read case study"), lang)
-    image = case["image"]
     return f'''          <article class="case-card case-card--{case['image']}">
             <div class="case-media">
-              <img src="/assets/{image}-small.webp" srcset="/assets/{image}-small.webp 720w, /assets/{image}.webp 1240w" sizes="auto, (max-width: 760px) calc(100vw - 40px), 52vw" alt="" width="1240" height="827" loading="lazy" decoding="async">
+              {case_image(case, preview=True)}
             </div>
             <div class="case-card-copy">
               <p class="case-category">{localized(case['category'], lang)}</p>
@@ -159,8 +171,10 @@ def project_row(project, lang):
     href = ""
     arrow = ""
     if destination:
-        external = destination.startswith("https://")
-        if external:
+        external = isinstance(destination, str) and destination.startswith("https://")
+        if isinstance(destination, dict):
+            url = destination[lang]
+        elif external:
             url = destination
         elif destination.startswith("/"):
             url = home_url(lang) + destination.lstrip("/")
@@ -271,9 +285,18 @@ def render_case(case, next_case, lang):
         f'            <a class="button button-secondary" href="{escape(url)}">{localized(text, lang)} <span aria-hidden="true">↗</span></a>'
         for url, text in case["links"]
     )
-    links = f'\n          <div class="case-links">\n{links}\n          </div>' if links else ""
-
     title = localized(case["name"], lang)
+    actions = ""
+    if "landing" in case:
+        actions = f'''
+          <div class="hero-actions">
+            <a class="button button-primary" href="{case['landing'][lang]}">{t('Открыть сайт', 'Visit')} {title} <span aria-hidden="true">→</span></a>
+{links}
+          </div>'''
+        links = ""
+    elif links:
+        links = f'\n          <div class="case-links">\n{links}\n          </div>'
+
     summary = localized(case["summary"], lang)
     example = ""
     if case["image"] == "warehouse":
@@ -300,7 +323,7 @@ def render_case(case, next_case, lang):
         <header class="case-intro">
           <p class="case-category">{localized(case['category'], lang)}</p>
           <h1>{title}</h1>
-          <p class="case-summary">{summary}</p>
+          <p class="case-summary">{summary}</p>{actions}
         </header>
         <dl class="case-facts">
           <div><dt>{t('Моя роль', 'My role')}</dt><dd>{localized(case['role'], lang)}</dd></div>
@@ -308,7 +331,7 @@ def render_case(case, next_case, lang):
           <div><dt>{t('Что проверено', 'Evidence')}</dt><dd>{localized(case['state'], lang)}</dd></div>
         </dl>
         <figure class="case-cover">
-          <img src="/assets/{case['image']}.webp" alt="" width="1240" height="827" fetchpriority="high">
+          {case_image(case)}
           <figcaption>{t('Иллюстрация к кейсу', 'Case study illustration')}</figcaption>
         </figure>
         <div class="case-flow">
@@ -335,7 +358,7 @@ def render_case(case, next_case, lang):
         f"{title} | {t('Костя Базров', 'Kostia Bazrov')}",
         summary,
         body,
-        image=f"assets/{case['image']}-social.jpg",
+        image=case["cover"][0] if "cover" in case else f"assets/{case['image']}-social.jpg",
     )
 
 
@@ -446,6 +469,23 @@ def render_not_found():
     return layout("ru", None, "Страница не найдена | Костя Базров", "Page not found.", body)
 
 
+def render_case_redirect(case, lang):
+    url = case_url(case["slug"], lang)
+    title = localized(case["name"], lang)
+    return f'''<!doctype html>
+<html lang="{lang}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <link rel="canonical" href="{DOMAIN}{url}">
+    <meta http-equiv="refresh" content="0; url={url}">
+  </head>
+  <body><a href="{url}">{title}</a></body>
+</html>
+'''
+
+
 def render_files():
     pages = {"404.html": render_not_found()}
     urls = []
@@ -460,6 +500,13 @@ def render_files():
             url = case_url(case["slug"], lang)
             pages[url.lstrip("/") + "index.html"] = render_case(case, CASES[(index + 1) % len(CASES)], lang)
             urls.append(url)
+            if "landing" in case:
+                landing = case["landing"][lang]
+                pages[landing.lstrip("/") + "index.html"] = render_vuetweak(lang)
+                urls.append(landing)
+            if "previous_slug" in case:
+                previous = case_url(case["previous_slug"], lang)
+                pages[previous.lstrip("/") + "index.html"] = render_case_redirect(case, lang)
         field_pages, field_urls = render_field_notes(lang, layout, home_url, DOMAIN)
         pages.update(field_pages)
         urls.extend(field_urls)

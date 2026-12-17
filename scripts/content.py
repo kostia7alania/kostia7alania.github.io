@@ -109,37 +109,40 @@ CASES = [
         ],
     },
     {
-        "slug": "vuesift",
-        "image": "vuesift",
-        "name": "VueSift",
-        "category": ("Инструмент разработчика", "Developer tool"),
+        "slug": "vuetweak",
+        "previous_slug": "vuesift",
+        "image": "vuetweak",
+        "cover": ("tools/vuetweak/cover.png", 1600, 800),
+        "name": "VueTweak",
+        "landing": {"ru": "/tools/vuetweak/ru/", "en": "/tools/vuetweak/"},
+        "category": ("Расширение для Chrome", "Chrome extension"),
         "summary": (
-            "Инспектор компонентов Vue 2 и Vue 3 во вложенных фреймах: состояние, ручные JSON-правки и отмена.",
-            "A Vue 2 and Vue 3 component inspector across nested frames, with state inspection, manual JSON edits and undo.",
+            "Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.",
+            "Inspect and edit Vue 2 and Vue 3 component state in nested iframes, even in compatible production builds. No rebuild needed.",
         ),
         "role": ("Архитектура и разработка расширения", "Extension architecture and engineering"),
         "stack": "Chrome MV3, WXT, Vue 3, Nuxt UI, Tailwind CSS, TypeScript 7, FSD Lite",
-        "state": ("Прототип, проверка на стенде Vue 2/3", "Prototype, Vue 2/3 fixture validation"),
+        "state": ("Правка и отмена на стенде с Vue 2 и 3", "Edit and undo tested with Vue 2 and 3"),
         "steps": [
-            ("Найти фрейм и компонент", "Find a frame and component"),
-            ("Посмотреть состояние", "Inspect the state"),
+            ("Выбрать iframe на странице", "Pick an iframe on the page"),
+            ("Найти нужное поле в компоненте", "Find a field in the component"),
             ("Изменить и вернуть значение", "Edit and restore a value"),
         ],
         "sections": [
             (
-                "Vue-приложение внутри iframe может остаться вне поля зрения инспектора страницы. При смене экрана меняется фрейм, поэтому ручной поиск по его имени быстро становится неудобным.",
-                "A Vue app inside an iframe can be missed by a page inspector. The frame can change between screens, making manual lookup by frame name inconvenient.",
+                "Я отлаживал production-сборку приложения. Компонент работал внутри iframe, а привычные инструменты его не показывали. Хотелось выбрать фрейм прямо на странице и проверить, как интерфейс отреагирует на изменение одного поля.",
+                "I needed to debug an app that was already running. The component was inside an iframe in a production build, and my usual tools couldn’t find it. I wanted to pick the frame on the page, change one value and see how the UI responded.",
             ),
             (
-                "Спроектировал расширение Chrome MV3 с отдельным обнаружением Vue runtime в каждом доступном документе. Интерфейс на WXT и Vue 3 использует Nuxt UI и Tailwind CSS; типы проверяются нативным TypeScript 7 с @vue/content-mapper. В структуре FSD Lite разделены API, модель состояния и UI; доступны английская и русская локализации. JSON-правки и отмена проверяют текущий документ и прежнее значение, а интерфейс показывает фактический результат записи.",
-                "I designed a Chrome MV3 extension that discovers Vue runtime instances in each permitted document. The WXT and Vue 3 interface uses Nuxt UI and Tailwind CSS, with native TypeScript 7 and @vue/content-mapper for type checking. Its FSD Lite structure separates API, state model and UI, with English and Russian localization. JSON edits and undo check the document identity and previous value, and the interface shows the actual write result.",
+                "Сделал расширение, которое ищет компоненты в каждом доступном фрейме, если в сборке сохранились ссылки на экземпляры Vue. При наведении на компонент в боковой панели Chrome он подсвечивается на странице. Добавил поиск по ключу, пути и значению, закрепление полей и копирование их значений и путей. Выбранный экземпляр можно вручную передать в консоль DevTools.",
+                "I built an extension that finds components in each permitted frame when the build retains references to Vue instances. Hovering over a component in Chrome’s side panel highlights it on the page. I added search by key, path or value, plus controls to pin fields and copy paths and values. Developers can also send the selected instance to the DevTools console on demand.",
             ),
             (
-                "На отдельном стенде движка проверены вложенные фреймы, чтение компонентов Vue 2/3, изменение props и setup state, а также отмена правки. Исходники открыты на GitHub. Прототип ещё не опубликован в Chrome Web Store; сквозная проверка установленной версии с новым интерфейсом и доступа к разным origin остаётся следующим шагом.",
-                "A separate engine fixture validated nested frames, Vue 2/3 component inspection, props and setup-state edits, and undo. The source is public on GitHub. The prototype is not yet published in the Chrome Web Store; installed-extension checks with the new interface and cross-origin permission checks remain the next step.",
+                "В одном рабочем приложении расширение нашло 91 компонент. На стенде с production-сборками Vue 2 и Vue 3 во вложенных iframe счётчик на странице после правки изменился с 2 на 7, а после отмены вернулся к 2. Если приложение успело само изменить поле, VueTweak не перезапишет новое значение.",
+                "The extension found 91 components in one app I was debugging. On a test page running production builds of Vue 2 and Vue 3 in nested iframes, the counter changed from 2 to 7 and went back to 2 on undo. If the app changes the field in the meantime, VueTweak preserves the newer value.",
             ),
         ],
-        "links": [(f"{GITHUB}/vuesift", ("Исходники", "Source code"))],
+        "links": [(f"{GITHUB}/vuetweak", ("Исходники на GitHub", "Source on GitHub"))],
     },
 ]
 
@@ -152,7 +155,7 @@ CATEGORIES = {
 
 # Name, category, destination, stack, short description. Case slugs and site paths resolve per language.
 PROJECTS = [
-    ("VueSift", "tool", "vuesift", "WXT / Vue 3 / Nuxt UI / TypeScript 7", CASES[3]["summary"]),
+    (CASES[3]["name"], "tool", CASES[3]["landing"], "Chrome / Vue / TypeScript", CASES[3]["summary"]),
     (CASES[0]["name"], "work", "warehouse-interfaces", "Vue / TypeScript", CASES[0]["summary"]),
     ("Letocosmetics", "work", "letocosmetics", "Astro / Payload", CASES[1]["summary"]),
     (("Логистическая ERP", "Logistics ERP"), "work", None, "Vue / Vite / TypeScript",

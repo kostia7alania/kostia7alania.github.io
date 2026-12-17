@@ -23,6 +23,19 @@ python3 scripts/build_site.py
 python3 scripts/build_site.py --check
 ```
 
+## VueTweak
+
+Edit the English and Russian landing pages in `scripts/vuetweak.py`. Keep their
+assets in `tools/vuetweak/` and regenerate both pages with the commands above.
+The portfolio serves them at `/tools/vuetweak/` and `/tools/vuetweak/ru/`.
+The extension repository serves a separate copy from its `gh-pages` branch.
+To publish the same snapshot there from a committed portfolio revision, run
+
+```sh
+snapshot=$(git subtree split --prefix=tools/vuetweak HEAD)
+git push https://github.com/kostia7alania/vuetweak.git "$snapshot:refs/heads/gh-pages"
+```
+
 ## Publication
 
 GitHub Pages publishes the root of `main` automatically after each push.

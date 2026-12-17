@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>VueTweak | Kostia Bazrov</title>
+    <meta name="description" content="Inspect and edit Vue 2 and Vue 3 component state in nested iframes, even in compatible production builds. No rebuild needed.">
+    <link rel="canonical" href="https://kostia7alania.ru/en/cases/vuetweak/">
+    <link rel="alternate" hreflang="ru" href="https://kostia7alania.ru/cases/vuetweak/">
+    <link rel="alternate" hreflang="en" href="https://kostia7alania.ru/en/cases/vuetweak/">
+    <link rel="alternate" hreflang="x-default" href="https://kostia7alania.ru/cases/vuetweak/">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="VueTweak | Kostia Bazrov">
+    <meta property="og:description" content="Inspect and edit Vue 2 and Vue 3 component state in nested iframes, even in compatible production builds. No rebuild needed.">
+    <meta property="og:url" content="https://kostia7alania.ru/en/cases/vuetweak/">
+    <meta property="og:image" content="https://kostia7alania.ru/tools/vuetweak/cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script>
+(() => {
+  try {
+    const preference = localStorage.getItem("kostia-theme");
+    if (preference === "light" || preference === "dark") {
+      document.documentElement.dataset.theme = preference;
+      document.querySelector('meta[name="color-scheme"]').content = preference;
+    }
+  } catch {
+    // The system theme also works when local storage is unavailable.
+  }
+})();
+    </script>
+    <link rel="stylesheet" href="/style.css?v=53b050a28227">
+    <script src="/site.js?v=81f14a4cb30b" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/en/">
+          <span class="brand-mark" aria-hidden="true">kb.</span>
+          <span>Kostia Bazrov</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/en/#work">Case studies</a>
+          <a href="/en/#projects">Projects</a>
+          <a href="/en/#about">About</a>
+          <a href="/en/field-notes/">Field notes</a>
+        </nav>
+        <div class="header-controls">
+          <a class="language-link" href="/cases/vuetweak/" lang="ru" hreflang="ru" aria-label="RU (Читать на русском)">RU</a>
+          <label class="theme-control" data-theme-control hidden>
+            <span aria-hidden="true">◐</span>
+            <select data-theme-select aria-label="Color theme">
+              <option value="system">Auto</option>
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="wrap case-main">
+      <article class="case-story case-story--vuetweak">
+        <a class="text-link case-back" href="/en/#work"><span aria-hidden="true">←</span> All case studies</a>
+        <header class="case-intro">
+          <p class="case-category">Chrome extension</p>
+          <h1>VueTweak</h1>
+          <p class="case-summary">Inspect and edit Vue 2 and Vue 3 component state in nested iframes, even in compatible production builds. No rebuild needed.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/tools/vuetweak/">Visit VueTweak <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="https://github.com/kostia7alania/vuetweak">Source on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+        <dl class="case-facts">
+          <div><dt>My role</dt><dd>Extension architecture and engineering</dd></div>
+          <div><dt>Technology</dt><dd>Chrome MV3, WXT, Vue 3, Nuxt UI, Tailwind CSS, TypeScript 7, FSD Lite</dd></div>
+          <div><dt>Evidence</dt><dd>Edit and undo tested with Vue 2 and 3</dd></div>
+        </dl>
+        <figure class="case-cover">
+          <img src="/tools/vuetweak/cover.png" alt="" width="1600" height="800" style="aspect-ratio: auto" fetchpriority="high">
+          <figcaption>Case study illustration</figcaption>
+        </figure>
+        <div class="case-flow">
+          <h2>How it works</h2>
+          <ol>
+          <li>Pick an iframe on the page</li>
+          <li>Find a field in the component</li>
+          <li>Edit and restore a value</li>
+          </ol>
+        </div>
+        <div class="case-narrative">
+          <section><h2>The problem</h2><p>I needed to debug an app that was already running. The component was inside an iframe in a production build, and my usual tools couldn’t find it. I wanted to pick the frame on the page, change one value and see how the UI responded.</p></section>
+          <section><h2>My contribution</h2><p>I built an extension that finds components in each permitted frame when the build retains references to Vue instances. Hovering over a component in Chrome’s side panel highlights it on the page. I added search by key, path or value, plus controls to pin fields and copy paths and values. Developers can also send the selected instance to the DevTools console on demand.</p></section>
+          <section><h2>The outcome</h2><p>The extension found 91 components in one app I was debugging. On a test page running production builds of Vue 2 and Vue 3 in nested iframes, the counter changed from 2 to 7 and went back to 2 on undo. If the app changes the field in the meantime, VueTweak preserves the newer value.</p></section>
+        </div>
+      </article>
+      <nav class="case-next" aria-label="Next case study">
+        <a href="/en/cases/warehouse-interfaces/">
+          <span>Next case study</span>
+          <strong>Warehouse interfaces</strong>
+          <span class="next-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </main>
+    <footer id="contact" class="site-footer">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2>Let’s talk about your project</h2>
+            <p>Frontend development, website modernization and automation.</p>
+          </div>
+          <a class="button button-primary" href="https://t.me/Kostatuktuk">Message on Telegram <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-bottom">
+          <span>© Kostia Bazrov</span>
+          <nav aria-label="Profiles and navigation">
+            <a href="https://github.com/kostia7alania">GitHub</a>
+            <a href="https://www.linkedin.com/in/kostia7alania/">LinkedIn</a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

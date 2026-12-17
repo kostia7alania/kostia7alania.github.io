@@ -11,7 +11,7 @@ import sys
 sys.dont_write_bytecode = True
 from content import CASES, CATEGORIES, DOMAIN, GITHUB, LINKEDIN, PROJECTS, TELEGRAM
 from field_notes import render_field_notes
-from vuetweak import render_vuetweak
+from vuetweak import render_vuetweak, render_demo
 from vuetweak_case import render_vuetweak_case
 
 
@@ -19,7 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("ru", "en")
 ASSETS = {
     file: f"/{file}?v={sha256((ROOT / file).read_bytes()).hexdigest()[:12]}"
-    for file in ("style.css", "site.js", "tools/vuetweak/landing.css", "assets/vuetweak/case.css", "ayugram-sync/preview.css", "ayugram-sync/preview.js")
+    for file in (
+        "style.css", "site.js", "assets/vuetweak/case.css", "ayugram-sync/preview.css",
+        "ayugram-sync/preview.js", "tools/vuetweak/landing.css", "tools/vuetweak/tokens.css",
+        "tools/vuetweak/play.css", "tools/vuetweak/play.js", "tools/vuetweak/motion.js",
+    )
 }
 THEME_BOOTSTRAP = (ROOT / "theme.js").read_text(encoding="utf-8").rstrip()
 
@@ -346,7 +350,8 @@ def render_case(case, next_case, lang):
     extra_head = ""
     if case["slug"] == "vuetweak":
         story = render_vuetweak_case(case, lang)
-        extra_head = f'\n    <link rel="stylesheet" href="{ASSETS["assets/vuetweak/case.css"]}">'
+        extra_head = f'\n    <link rel="stylesheet" href="{ASSETS["tools/vuetweak/tokens.css"]}">'
+        extra_head += f'\n    <link rel="stylesheet" href="{ASSETS["assets/vuetweak/case.css"]}">'
     else:
         story = standard_case_story(case, lang)
     body = f'''    <main id="main" tabindex="-1" class="wrap case-main">
@@ -497,9 +502,12 @@ def render_files():
             urls.append(url)
             if "landing" in case:
                 landing = case["landing"][lang]
-                pages[landing.lstrip("/") + "index.html"] = render_vuetweak(
-                    lang, ASSETS["tools/vuetweak/landing.css"].rsplit("/", 1)[-1]
-                )
+                folder = landing.lstrip("/")
+                files = {name.rsplit("/", 1)[1]: path.rsplit("/", 1)[1]
+                         for name, path in ASSETS.items() if name.startswith("tools/vuetweak/")}
+                pages[folder + "index.html"] = render_vuetweak(lang, files)
+                for frame in ("checkout", "cart"):
+                    pages[folder + frame + ".html"] = render_demo(lang, files, frame)
                 urls.append(landing)
         field_pages, field_urls = render_field_notes(lang, layout, home_url, DOMAIN)
         pages.update(field_pages)

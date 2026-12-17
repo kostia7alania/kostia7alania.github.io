@@ -33,7 +33,8 @@
     </script>
     <link rel="stylesheet" href="/style.css?v=53b050a28227">
     <script src="/site.js?v=81f14a4cb30b" defer></script>
-    <link rel="stylesheet" href="/assets/vuetweak/case.css?v=844fac05e8ef">
+    <link rel="stylesheet" href="/tools/vuetweak/tokens.css?v=d4fcc79c8a07">
+    <link rel="stylesheet" href="/assets/vuetweak/case.css?v=8d0bcbe9e036">
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -90,7 +91,7 @@
               <label for="shot-edit">Edit</label>
               <figure>
                 <a href="/assets/vuetweak/en-edit.png" aria-label="View full-size screenshot">
-                  <img src="/assets/vuetweak/en-edit.png" width="1580" height="1170" alt="VueTweak · Counter · Edit" loading="lazy">
+                  <img src="/assets/vuetweak/en-edit.png" width="1580" height="1170" alt="VueTweak · Counter · Edit" fetchpriority="low">
                 </a>
                 <figcaption id="caption-edit">I typed 7 in the row. The pinned field and the page still show 2 until I save.</figcaption>
               </figure>
@@ -98,7 +99,7 @@
               <label for="shot-saved">Save</label>
               <figure>
                 <a href="/assets/vuetweak/en-saved.png" aria-label="View full-size screenshot">
-                  <img src="/assets/vuetweak/en-saved.png" width="1580" height="1170" alt="VueTweak · Counter · Save" loading="lazy">
+                  <img src="/assets/vuetweak/en-saved.png" width="1580" height="1170" alt="VueTweak · Counter · Save" fetchpriority="low">
                 </a>
                 <figcaption id="caption-saved">I saved the edit. The counter on the page and the pinned value both changed to 7 without a reload.</figcaption>
               </figure>
@@ -106,7 +107,7 @@
               <label for="shot-undo">Undo</label>
               <figure>
                 <a href="/assets/vuetweak/en-undo.png" aria-label="View full-size screenshot">
-                  <img src="/assets/vuetweak/en-undo.png" width="1580" height="1170" alt="VueTweak · Counter · Undo" loading="lazy">
+                  <img src="/assets/vuetweak/en-undo.png" width="1580" height="1170" alt="VueTweak · Counter · Undo" fetchpriority="low">
                 </a>
                 <figcaption id="caption-undo">I clicked Undo. The counter returned to 2, with the same component selected and the field still pinned.</figcaption>
               </figure>
@@ -140,8 +141,8 @@
         <section class="vt-section vt-work">
           <div class="vt-copy">
             <h2>Keeping one field in sight</h2>
-            <p>On the left, hover over a component in the tree to outline it on the page. On the right, toggle a flag with one click or edit JSON in the row without losing your place.</p>
-            <p>Search by key, path or value, then pin a field above the list. Reopen the popup on the same live component and it reads a fresh value. Chrome session storage holds the path and identifiers. The value stays in the app.</p>
+            <p>Press / to search by component name or frame URL. Hover over a tree row to highlight its element on the page. In the state panel you can toggle a flag in one click or edit JSON right in the row.</p>
+            <p>Search by key, path or value, then pin a field above the list. After a reload VueTweak matches the frame URLs and component path. A unique match brings back the pin with the current value. VueTweak never replays an earlier edit.</p>
             <p>For a closer look, copy the path or expose the selected component in that frame’s console as <code>window.$vs0</code>.</p>
           </div>
           <figure>
@@ -187,9 +188,9 @@
         <div class="vt-end">
           <div>
             <h2>Try it on a shopping cart</h2>
-            <p>Change the quantity and watch the subtotal update. The demo runs without the extension.</p>
+            <p>The Vue 3 cart runs inside two nested iframes. Pick a color, toggle the backlight or add a third key. With VueTweak installed, find CartItem and edit setup.quantity in the extension.</p>
           </div>
-          <a class="button button-primary" href="/tools/vuetweak/">Visit the VueTweak website <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="/tools/vuetweak/#demo">Try the live demo <span aria-hidden="true">→</span></a>
         </div>
       </article>
       <nav class="case-next" aria-label="Next case study">

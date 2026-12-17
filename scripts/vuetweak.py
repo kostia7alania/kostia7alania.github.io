@@ -14,10 +14,10 @@ def render_vuetweak(lang, stylesheet):
     alternate = '../' if ru else 'ru/'
     other = 'en' if ru else 'ru'
     canonical = HOME + ('ru/' if ru else '')
-    title = t('VueTweak | Отладка Vue 2 и 3 внутри iframe', 'VueTweak | Inspect Vue 2 and Vue 3 inside iframes')
+    title = t('VueTweak | Vue 2 и 3 в DEV и PROD, даже во вложенных iframe', 'VueTweak | Debug Vue 2 and 3 in dev and production inside nested iframes')
     description = t(
-        'Расширение Chrome для поиска и правки состояния Vue 2 и Vue 3 во вложенных iframe и совместимых production-сборках без пересборки.',
-        'Inspect and edit Vue 2 and Vue 3 components inside nested iframes in Chrome, even in compatible production builds. No rebuild needed.',
+        'Меняй состояние Vue 2 и 3 в DEV и PROD, даже во вложенных iframe. Расширение Chrome с поиском компонентов и отменой правок.',
+        'Inspect and edit Vue 2 and 3 in dev and production, even in nested iframes. Undo state changes without reloading the page.',
     )
     download = f'{REPO}/releases/latest/download/VueTweak-Chrome.zip'
     download_icon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
@@ -58,9 +58,9 @@ def render_vuetweak(lang, stylesheet):
   <main>
     <section class="hero wrap">
       <div class="intro">
-        <h1>{t('Отладка Vue', 'Debug Vue')}<br>{t('внутри iframe', 'inside iframes')}</h1>
-        <p>{t('VueTweak показывает компоненты Vue 2 и 3 во вложенных iframe. Меняй состояние прямо на странице.', 'Inspect Vue 2 and Vue 3 components across nested iframes. Edit live state without reloading the page.')}</p>
-        <p>{t('В production пересборка не нужна, если сохранились ссылки на компоненты.', 'No rebuild needed in production if the app retains references to component instances.')}</p>
+        <h1 lang="en">Inspect. Tweak.<br>See it live.</h1>
+        <p class="support">{t('Vue 2 и 3 в DEV и PROD.', 'Vue 2 & 3 in DEV and PROD.')}<br>{t('Даже во вложенных iframe.', 'Even in nested iframes.')}</p>
+        <p>{t('Найди компонент, измени значение и проверь результат на странице. Отмени правку одним кликом.', 'Pick a component, edit its state and see the result on the page. Undo the change in one click.')}</p>
         <div class="actions">
           <a class="download" href="{download}">{download_icon}{t('Скачать для Chrome', 'Download for Chrome')}</a>
           <a class="quiet" href="#install">{t('Как установить', 'Install guide')}</a>
@@ -106,13 +106,13 @@ def render_vuetweak(lang, stylesheet):
             <dt>{t('Выбери фрейм на странице', 'Pick a frame on the page')}</dt>
             <dd>{t('В боковой панели нажми Выбрать фрейм и кликни внутри него. Наведи курсор на компонент в дереве, и расширение подсветит его на странице.', 'Choose Pick frame in the side panel and click inside the iframe. Hover over a component in the tree to highlight it on the page.')}</dd>
             <dt>{t('Закрепи поле', 'Keep a field in view')}</dt>
-            <dd>{t('Ищи по ключу, пути или значению. Закрепи поле сверху и скопируй его путь или значение. Если нужно больше деталей, передай компонент в Console этого фрейма через', 'Filter by key, path or value. Pin a field at the top and copy its path or value. You can also access the instance in the frame’s Console as')} <code>window.$vs0</code>.</dd>
+            <dd>{t('Ищи по ключу, пути или значению. Закрепи поле и закрой окно. Когда снова откроешь тот же компонент, увидишь текущее значение. Можно скопировать его или путь, а сам компонент передать в консоль фрейма через', 'Search by key, path or value. Pin a field and reopen the popup on the same component to see its current value. Copy its path or value, or access the instance in the frame’s Console as')} <code>window.$vs0</code>.</dd>
             <dt>{t('Проверь правку', 'Try a change')}</dt>
             <dd>{t('Измени props, data или setup и проверь результат. Можно вернуть прежнее значение, пока приложение само не изменило его.', 'Edit props, data or setup and see what the app accepted. Undo restores the previous value if the app hasn’t changed it since.')}</dd>
           </dl>
         </div>
         <figure>
-          <a class="screenshot" href="{prefix}inspector.png" aria-label="{t('Открыть снимок панели в полном размере','Open full-size screenshot')}"><img loading="lazy" src="{prefix}inspector.png" width="1580" height="1170" alt="{t('Окно VueTweak с двумя iframe и закреплённым полем data.count', 'VueTweak with two iframes and a pinned data.count field')}"></a>
+          <a class="screenshot" href="./inspector.png" aria-label="{t('Открыть снимок панели в полном размере','Open full-size screenshot')}"><img loading="lazy" src="./inspector.png" width="1580" height="1170" alt="{t('Окно VueTweak с двумя iframe и закреплённым полем data.count', 'VueTweak with two iframes and a pinned data.count field')}"></a>
           <figcaption>{t('Панель VueTweak на тестовой странице с Vue 2 и Vue 3.', 'VueTweak on a test page running Vue 2 and Vue 3.')}</figcaption>
         </figure>
       </div>
@@ -129,18 +129,18 @@ def render_vuetweak(lang, stylesheet):
           <li>{t('Нажми', 'Click')} <strong>{t('Загрузить распакованное расширение','Load unpacked')}</strong> {t('и выбери папку с', 'and choose the folder containing')} <code>manifest.json</code>.</li>
         </ol>
         <details>
-          <summary>{t('Что делать, если iframe не виден?', 'What if an iframe is missing?')}</summary>
-          <p>{t('Включи Показать все фреймы, раскрой строку фрейма и проверь доступ. Для другого сайта Chrome может запросить разрешение. Если сборка не оставила ссылок на экземпляры Vue, найти компоненты не получится.', 'Enable Show all frames, expand the frame and check its access. Chrome may ask for permission for another site. Components cannot be discovered if the build removed the required Vue instance references.')}</p>
+          <summary>{t('Как открыть iframe с другого сайта?', 'How do I inspect an iframe from another site?')}</summary>
+          <p>{t('Включи Показать все фреймы. Раскрой строку с нужным адресом и нажми Разрешить. Подтверди доступ в Chrome и обнови список компонентов.', 'Turn on Show all frames. Expand the row for the site you need and choose Allow. Confirm access in Chrome and refresh the component list.')}</p>
         </details>
         <details>
           <summary>{t('Что происходит с данными?', 'Where does the data go?')}</summary>
-          <p>{t('VueTweak работает в браузере без телеметрии. Правка может запустить запросы приложения. Отмена вернёт значение поля, но не отзовёт запрос. Переданная в Console ссылка доступна странице, пока ты её не освободишь или не перезагрузишь страницу.', 'VueTweak runs in the browser without telemetry. An edit can trigger application requests. Undo restores the field but can’t retract a request. If you expose a component to the Console, the page can access it until you release it or reload.')}</p>
+          <p>{t('VueTweak работает в браузере без телеметрии. До перезапуска Chrome или перезагрузки расширения хранятся пути закреплённых полей и идентификаторы компонентов, без значений. Правка может запустить запросы приложения. Отмена вернёт значение поля, но не отзовёт запрос. Переданная в Console ссылка доступна странице, пока ты её не освободишь или не перезагрузишь страницу.', 'VueTweak runs in the browser without telemetry. Chrome keeps pinned paths and component identifiers until you restart Chrome or reload the extension. It doesn’t store the field values. An edit can trigger application requests. Undo restores the field but can’t retract a request. If you expose a component to the Console, the page can access it until you release it or reload.')}</p>
         </details>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a href="https://kostia7alania.ru/{'' if ru else 'en/'}cases/vuetweak/">{t('Костя Базров','Kostia Bazrov')}</a>
+    <a href="https://kostia7alania.ru/{'' if ru else 'en/'}cases/vuetweak/">{t('Как я сделал VueTweak','How I built VueTweak')}</a>
     <a href="{REPO}/releases">{t('Версии','Releases')}</a>
     <a href="{REPO}/issues">{t('Сообщить об ошибке','Report a bug')}</a>
   </footer>

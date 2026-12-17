@@ -12,13 +12,14 @@ sys.dont_write_bytecode = True
 from content import CASES, CATEGORIES, DOMAIN, GITHUB, LINKEDIN, PROJECTS, TELEGRAM
 from field_notes import render_field_notes
 from vuetweak import render_vuetweak
+from vuetweak_case import render_vuetweak_case
 
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("ru", "en")
 ASSETS = {
     file: f"/{file}?v={sha256((ROOT / file).read_bytes()).hexdigest()[:12]}"
-    for file in ("style.css", "site.js", "tools/vuetweak/landing.css", "ayugram-sync/preview.css", "ayugram-sync/preview.js")
+    for file in ("style.css", "site.js", "tools/vuetweak/landing.css", "assets/vuetweak/case.css", "ayugram-sync/preview.css", "ayugram-sync/preview.js")
 }
 THEME_BOOTSTRAP = (ROOT / "theme.js").read_text(encoding="utf-8").rstrip()
 
@@ -273,7 +274,7 @@ def render_home(lang):
     )
 
 
-def render_case(case, next_case, lang):
+def standard_case_story(case, lang):
     def t(ru, en):
         return localized((ru, en), lang)
 
@@ -288,15 +289,7 @@ def render_case(case, next_case, lang):
         for url, text in case["links"]
     )
     title = localized(case["name"], lang)
-    actions = ""
-    if "landing" in case:
-        actions = f'''
-          <div class="hero-actions">
-            <a class="button button-primary" href="{case['landing'][lang]}">{t('Открыть сайт', 'Visit')} {title} <span aria-hidden="true">→</span></a>
-{links}
-          </div>'''
-        links = ""
-    elif links:
+    if links:
         links = f'\n          <div class="case-links">\n{links}\n          </div>'
 
     summary = localized(case["summary"], lang)
@@ -319,13 +312,10 @@ def render_case(case, next_case, lang):
             </div>
           </div>
         </section>'''
-    body = f'''    <main id="main" tabindex="-1" class="wrap case-main">
-      <article class="case-story case-story--{case['image']}">
-        <a class="text-link case-back" href="{home_url(lang)}#work"><span aria-hidden="true">←</span> {t('Все кейсы', 'All case studies')}</a>
-        <header class="case-intro">
+    return f'''        <header class="case-intro">
           <p class="case-category">{localized(case['category'], lang)}</p>
           <h1>{title}</h1>
-          <p class="case-summary">{summary}</p>{actions}
+          <p class="case-summary">{summary}</p>
         </header>
         <dl class="case-facts">
           <div><dt>{t('Моя роль', 'My role')}</dt><dd>{localized(case['role'], lang)}</dd></div>
@@ -344,7 +334,25 @@ def render_case(case, next_case, lang):
         </div>{example}
         <div class="case-narrative">
 {sections}{links}
-        </div>
+        </div>'''
+
+
+def render_case(case, next_case, lang):
+    def t(ru, en):
+        return localized((ru, en), lang)
+
+    title = localized(case["name"], lang)
+    summary = localized(case["summary"], lang)
+    extra_head = ""
+    if case["slug"] == "vuetweak":
+        story = render_vuetweak_case(case, lang)
+        extra_head = f'\n    <link rel="stylesheet" href="{ASSETS["assets/vuetweak/case.css"]}">'
+    else:
+        story = standard_case_story(case, lang)
+    body = f'''    <main id="main" tabindex="-1" class="wrap case-main">
+      <article class="case-story case-story--{case['image']}">
+        <a class="text-link case-back" href="{home_url(lang)}#work"><span aria-hidden="true">←</span> {t('Все кейсы', 'All case studies')}</a>
+{story}
       </article>
       <nav class="case-next" aria-label="{t('Следующий кейс', 'Next case study')}">
         <a href="{case_url(next_case['slug'], lang)}">
@@ -360,6 +368,7 @@ def render_case(case, next_case, lang):
         f"{title} | {t('Костя Базров', 'Kostia Bazrov')}",
         summary,
         body,
+        extra_head=extra_head,
         dark_default=case.get("dark_default", False),
         image=case["cover"][0] if "cover" in case else f"assets/{case['image']}-social.jpg",
     )
@@ -472,25 +481,6 @@ def render_not_found():
     return layout("ru", None, "Страница не найдена | Костя Базров", "Page not found.", body)
 
 
-def render_case_redirect(case, lang):
-    url = case_url(case["slug"], lang)
-    title = localized(case["name"], lang)
-    return f'''<!doctype html>
-<html lang="{lang}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
-    <style>html {{ background: #151922; color: #f7f4ed }}</style>
-    <title>{title}</title>
-    <link rel="canonical" href="{DOMAIN}{url}">
-    <meta http-equiv="refresh" content="0; url={url}">
-  </head>
-  <body><a href="{url}">{title}</a></body>
-</html>
-'''
-
-
 def render_files():
     pages = {"404.html": render_not_found()}
     urls = []
@@ -511,9 +501,6 @@ def render_files():
                     lang, ASSETS["tools/vuetweak/landing.css"].rsplit("/", 1)[-1]
                 )
                 urls.append(landing)
-            if "previous_slug" in case:
-                previous = case_url(case["previous_slug"], lang)
-                pages[previous.lstrip("/") + "index.html"] = render_case_redirect(case, lang)
         field_pages, field_urls = render_field_notes(lang, layout, home_url, DOMAIN)
         pages.update(field_pages)
         urls.extend(field_urls)

@@ -1,0 +1,123 @@
+.case-story--vuetweak {
+  --case-accent: var(--link);
+  --accent: #62e4b7;
+  --accent-hover: #8ceccc;
+  --accent-ink: #0c1718;
+}
+
+:root[data-theme="dark"] .case-story--vuetweak { --link: #62e4b7 }
+
+.vt-intro, .vt-section, .vt-end {
+  display: grid;
+  grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr);
+  align-items: center;
+  gap: clamp(1.6rem, 5vw, 5rem);
+}
+
+.vt-intro h1 {
+  display: flex;
+  align-items: center;
+  font-size: clamp(3.25rem, 5.6vw, 5.3rem);
+  line-height: 1;
+  letter-spacing: -.06em;
+  margin: .6rem 0 1.45rem -.12em;
+}
+
+.vt-intro h1 img { width: 1.1em; height: 1.1em; margin-right: .1em }
+.vt-intro samp { color: var(--ink); font-size: .9em }
+.vt-intro .case-summary { font-size: clamp(1.2rem, 1.6vw, 1.42rem); color: var(--ink) }
+.vt-copy p, .vt-intro header > p + p, .vt-end p {
+  font-size: clamp(1rem, 1.26vw, 1.1rem);
+  margin-top: 1rem;
+  color: var(--muted);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.vt-tour { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative }
+.vt-tour input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.vt-tour label {
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: clamp(.84rem, 1.12vw, 1rem);
+  cursor: pointer;
+  min-height: 2.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+}
+.vt-tour input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 2px }
+.vt-tour input:checked + label, .vt-tour label:hover { color: var(--link); border-color: currentColor }
+.vt-tour figure { display: none; grid-area: 2 / 1 / 3 / -1; margin-top: 1rem }
+.vt-tour input:checked + label + figure { display: block }
+.vt-tour a, .vt-zoom { display: block; cursor: zoom-in }
+.vt-tour img, .vt-zoom img {
+  width: 100%;
+  height: auto;
+  border-radius: .8rem;
+  border: 1px solid var(--line);
+  background: #101820;
+}
+.case-story--vuetweak figcaption { font-size: .92rem; color: var(--muted); line-height: 1.45; margin-top: .8rem }
+.vt-tour figcaption { min-height: 4.35em }
+.case-story--vuetweak .case-facts { margin: 2.2rem 0 0; gap: 2rem; padding-block: 1.45rem }
+.case-story--vuetweak .case-facts dd { font-weight: 570; max-width: 33ch }
+.vt-section { padding-block: clamp(2.5rem, 5.4vw, 5.3rem); border-bottom: 1px solid var(--line) }
+.vt-section h2, .vt-end h2 { font-size: clamp(1.85rem, 3.1vw, 2.9rem); text-wrap: balance; letter-spacing: -.045em }
+.vt-copy a { margin-top: 1rem }
+.vt-copy code, .vt-table code { color: var(--link); font-size: .96em; white-space: nowrap }
+.vt-frame {
+  background: #171f30;
+  border: 1px solid #776fa9;
+  border-radius: .75rem;
+  padding: clamp(1rem, 2vw, 1.85rem);
+  color: #c0b8ff;
+  font: 500 clamp(.84rem, 1.28vw, 1.07rem)/1.5 ui-monospace, Menlo, monospace;
+}
+.vt-frame > div:first-child { display: flex; justify-content: space-between; gap: .25rem; flex-wrap: wrap }
+.vt-frame code { display: block; margin-top: .95rem; color: #edf4f2; font: inherit }
+.vt-frame .vt-frame { background: #102725; border-color: #439a7d; color: #62e4b7; margin: 1.8rem 0 0 clamp(.4rem, 3vw, 3rem) }
+.vt-frame code strong { color: #62e4b7; white-space: nowrap }
+.vt-work { grid-template-columns: minmax(0, 1.11fr) minmax(0, .89fr) }
+.vt-work figure { grid-area: 1 / 1 }
+.vt-table { width: 100%; border-collapse: collapse; table-layout: fixed; line-height: 1.35 }
+.vt-table caption { text-align: left; padding-bottom: 1.2rem }
+.vt-table th, .vt-table td { border-bottom: 1px solid var(--line); padding: .85rem .4rem .85rem 0; text-align: center }
+.vt-table th { color: var(--muted); font-size: .95rem; font-weight: 500; overflow-wrap: break-word }
+.vt-table th:first-child { text-align: left; width: 38% }
+.vt-table td { font: 600 1.3rem ui-monospace, Menlo, monospace }
+.vt-table tbody tr:last-child td { color: var(--link) }
+.vt-identity { padding: clamp(1.25rem, 3.5vw, 3.2rem); background: #101820; border-radius: .85rem; color: #edf4f2 }
+.vt-icons { display: flex; gap: .6rem; align-items: end; justify-content: space-between; padding-bottom: 2rem; border-bottom: 1px solid #30404c }
+.vt-icons figure { display: grid; justify-items: center }
+.vt-icons img { max-width: none }
+.vt-icons figcaption { color: #a7b7c5; font-family: ui-monospace, monospace; white-space: nowrap }
+.vt-identity p { font-size: clamp(1.35rem, 2.4vw, 2.3rem); margin: 1.5rem 0 .3rem; font-weight: 720; line-height: 1.17; letter-spacing: -.04em }
+.vt-identity > span { color: #62e4b7; line-height: 1.4; display: block }
+.vt-end { grid-template-columns: 1fr auto; margin-block: clamp(2.5rem,5vw,5rem) }
+@media (max-width: 940px) {
+  .vt-intro, .vt-section, .vt-end { grid-template-columns: minmax(0, 1fr) }
+  .vt-work figure { grid-area: auto }
+  .vt-intro header, .vt-tour, .vt-copy, .vt-section > figure, .vt-table, .vt-identity { width: min(100%, 43rem); margin-inline: auto }
+  .vt-tour figcaption { min-height: 3em }
+}
+@media (max-width: 580px) {
+  .case-story--vuetweak .case-facts { gap: 1rem; margin-top: 1.55rem }
+  .vt-intro h1 { font-size: clamp(2.45rem, 11.8vw, 3.4rem) }
+  .vt-intro .button { font-size: .87rem; padding-inline: .7rem }
+  .vt-tour figcaption { min-height: 4.35em }
+  .vt-tour label { font-size: .8rem }
+  .vt-frame { font-size: .8rem; padding: .95rem }
+  .vt-table th { font-size: .83rem }
+  .vt-table th:first-child { width: 34% }
+  .vt-icons { display: grid; grid-template-columns: repeat(3, 1fr) }
+  .vt-icons figure:last-child { grid-column: 1 / -1; grid-row: 1; margin-bottom: .4rem }
+}

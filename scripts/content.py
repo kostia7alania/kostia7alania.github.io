@@ -110,7 +110,6 @@ CASES = [
     },
     {
         "slug": "vuetweak",
-        "previous_slug": "vuesift",
         "dark_default": True,
         "image": "vuetweak",
         "cover": ("tools/vuetweak/cover.png", 1600, 800),
@@ -118,32 +117,11 @@ CASES = [
         "landing": {"ru": "/tools/vuetweak/ru/", "en": "/tools/vuetweak/"},
         "category": ("Расширение для Chrome", "Chrome extension"),
         "summary": (
-            "Проверяйте и меняйте состояние компонентов Vue 2 и Vue 3 во вложенных iframe. В совместимых production-сборках это работает без пересборки приложения.",
-            "Inspect and edit Vue 2 and Vue 3 component state in nested iframes, even in compatible production builds. No rebuild needed.",
+            "Расширение для Chrome. Поиск компонентов, правка состояния и отмена в Vue 2 и 3. В DEV и PROD, даже во вложенных iframe.",
+            "A Chrome extension to inspect and edit Vue 2 and Vue 3 state in dev and production, even in nested iframes.",
         ),
-        "role": ("Архитектура и разработка расширения", "Extension architecture and engineering"),
-        "stack": "Chrome MV3, WXT, Vue 3, Nuxt UI, Tailwind CSS, TypeScript 7, FSD Lite",
-        "state": ("Правка и отмена на стенде с Vue 2 и 3", "Edit and undo tested with Vue 2 and 3"),
-        "steps": [
-            ("Выбрать iframe на странице", "Pick an iframe on the page"),
-            ("Найти нужное поле в компоненте", "Find a field in the component"),
-            ("Изменить и вернуть значение", "Edit and restore a value"),
-        ],
-        "sections": [
-            (
-                "Я отлаживал production-сборку приложения. Компонент работал внутри iframe, а привычные инструменты его не показывали. Хотелось выбрать фрейм прямо на странице и проверить, как интерфейс отреагирует на изменение одного поля.",
-                "I needed to debug an app that was already running. The component was inside an iframe in a production build, and my usual tools couldn’t find it. I wanted to pick the frame on the page, change one value and see how the UI responded.",
-            ),
-            (
-                "Сделал расширение, которое ищет компоненты в каждом доступном фрейме, если в сборке сохранились ссылки на экземпляры Vue. При наведении на компонент в боковой панели Chrome он подсвечивается на странице. Добавил поиск по ключу, пути и значению, закрепление полей и копирование их значений и путей. Выбранный экземпляр можно вручную передать в консоль DevTools.",
-                "I built an extension that finds components in each permitted frame when the build retains references to Vue instances. Hovering over a component in Chrome’s side panel highlights it on the page. I added search by key, path or value, plus controls to pin fields and copy paths and values. Developers can also send the selected instance to the DevTools console on demand.",
-            ),
-            (
-                "В одном рабочем приложении расширение нашло 91 компонент. На стенде с production-сборками Vue 2 и Vue 3 во вложенных iframe счётчик на странице после правки изменился с 2 на 7, а после отмены вернулся к 2. Если приложение успело само изменить поле, VueTweak не перезапишет новое значение.",
-                "The extension found 91 components in one app I was debugging. On a test page running production builds of Vue 2 and Vue 3 in nested iframes, the counter changed from 2 to 7 and went back to 2 on undo. If the app changes the field in the meantime, VueTweak preserves the newer value.",
-            ),
-        ],
-        "links": [(f"{GITHUB}/vuetweak", ("Исходники на GitHub", "Source on GitHub"))],
+        "role": ("Интерфейс, фирменный знак и разработка", "Product design, identity and engineering"),
+        "stack": "Manifest V3, WXT, Vue 3, Nuxt UI, TypeScript",
     },
 ]
 

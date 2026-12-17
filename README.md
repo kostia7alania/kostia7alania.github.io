@@ -27,7 +27,8 @@ python3 scripts/build_site.py --check
 
 Edit the English and Russian landing pages in `scripts/vuetweak.py`. Keep their
 assets in `tools/vuetweak/` and regenerate both pages with the commands above.
-The portfolio serves them at `/tools/vuetweak/` and `/tools/vuetweak/ru/`.
+The interactive case study lives in `scripts/vuetweak_case.py` and `assets/vuetweak/`.
+The portfolio serves the landing pages at `/tools/vuetweak/` and `/tools/vuetweak/ru/`.
 The extension repository serves a separate copy from its `gh-pages` branch.
 To publish the same snapshot there from a committed portfolio revision, run
 
